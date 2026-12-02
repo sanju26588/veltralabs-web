@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get Your License Key - VeltraLabs</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 16px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 32px; max-width: 480px; width: 100%; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+    h1 { margin: 0 0 8px; font-size: 24px; color: #38bdf8; }
+    p { color: #94a3b8; font-size: 14px; line-height: 1.5; margin-bottom: 20px; }
+    input { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 15px; margin-bottom: 14px; }
+    button { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    .result { margin-top: 20px; display: none; }
+    .key-box { background: #0f172a; border: 1px dashed #38bdf8; border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+    .key-text { font-family: monospace; font-size: 20px; font-weight: bold; color: #4ade80; letter-spacing: 1px; display: block; margin: 6px 0; }
+    .copy-btn { background: #334155; font-size: 13px; padding: 6px 12px; width: auto; margin-top: 6px; }
+    .error { color: #f87171; background: rgba(248,113,113,0.1); padding: 10px; border-radius: 8px; font-size: 14px; }
+    .back { display: block; text-align: center; margin-top: 18px; color: #94a3b8; text-decoration: none; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>VeltraLabs License Portal</h1>
+    <p>पेमेंट के बाद अपनी License Key तुरंत प्राप्त करने के लिए नीचे अपना <b>Registered Email</b> या <b>Razorpay Payment ID</b> (जैसे <code>pay_...</code>) डालें।</p>
+    <input type="text" id="queryInput" placeholder="Enter Email or Payment ID..." />
+    <button onclick="fetchLicense()" id="searchBtn">Find License Key</button>
+    <div id="result" class="result"></div>
+    <a href="/" class="back">← Back to VeltraLabs Home</a>
+  </div>
+
+  <script>
+    async function fetchLicense() {
+      const q = document.getElementById("queryInput").value.trim();
+      const resDiv = document.getElementById("result");
+      const btn = document.getElementById("searchBtn");
+      if (!q) return;
+
+      btn.disabled = true;
+      btn.textContent = "Checking...";
+      resDiv.style.display = "block";
+      resDiv.innerHTML = "";
+
+      try {
+        const res = await fetch("https://veltralabs-api.sanju26588.workers.dev/lookup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query: q })
+        });
+        const data = await res.json();
+
+        if (data.found && data.licenses.length > 0) {
+          resDiv.innerHTML = data.licenses.map(lic => `
+            <div class="key-box">
+              <div style="font-size:12px;color:#94a3b8;">${lic.product_name} • Valid till ${lic.expires_at.slice(0,10)}</div>
+              <span class="key-text">${lic.license_key}</span>
+              <button class="copy-btn" onclick="navigator.clipboard.writeText('${lic.license_key}');this.textContent='Copied!'">Copy Key</button>
+            </div>
+          `).join("");
+        } else {
+          resDiv.innerHTML = `<div class="error">${data.message || "License not found."}</div>`;
+        }
+      } catch (e) {
+        resDiv.innerHTML = `<div class="error">Network error. Please try again.</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Find License Key";
+      }
+    }
+  </script>
+</body>
+</html>
