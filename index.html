@@ -46,6 +46,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 1rem;
     }
     .logo {
       font-size: 1.4rem;
@@ -62,7 +63,7 @@
     }
     .nav-links {
       display: flex;
-      gap: 1.8rem;
+      gap: 1.6rem;
       align-items: center;
       font-size: 0.95rem;
       color: var(--muted);
@@ -83,6 +84,11 @@
       color: #fff;
     }
     .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35); }
+    .btn-success {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+    }
+    .btn-success:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3); }
     .btn-outline {
       background: transparent;
       border: 1px solid var(--border);
@@ -241,6 +247,7 @@
       border-top: 1px solid var(--border);
     }
     .price { font-size: 1.25rem; font-weight: 800; }
+    .price.free { color: #34d399; }
     .price span { font-size: 0.8rem; font-weight: 400; color: var(--muted); }
 
     /* Why Us */
@@ -343,6 +350,7 @@
       <nav class="nav-links">
         <a href="#products">Products</a>
         <a href="#why-us">Why VeltraLabs</a>
+        <a href="get-license.html">Get Key</a>
         <a href="#contact">Contact</a>
         <a href="#products" class="btn btn-primary">Explore Tools</a>
       </nav>
@@ -356,7 +364,7 @@
     <p>Save hours of manual data entry every week. Fast, offline-first desktop utilities designed for accuracy, speed, and complete data privacy.</p>
     <div class="hero-actions">
       <a href="#products" class="btn btn-primary">Browse All Software</a>
-      <a href="#contact" class="btn btn-outline">Request Demo / Support</a>
+      <a href="get-license.html" class="btn btn-outline">Retrieve License Key</a>
     </div>
 
     <div class="stats">
@@ -411,7 +419,7 @@
         </div>
         <div class="card-footer">
           <div class="price">₹499 <span>/ year</span></div>
-          <button class="btn btn-primary" onclick="openBuyModal('Tally Import Light', '₹499 / year')">Buy Now</button>
+          <a href="https://rzp.io/rzp/TGbGg2Q" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Buy Now</a>
         </div>
       </div>
 
@@ -429,7 +437,7 @@
         </div>
         <div class="card-footer">
           <div class="price">₹999 <span>/ year</span></div>
-          <button class="btn btn-primary" onclick="openBuyModal('GST 2B & ITC Reconciler', '₹999 / year')">Buy Now</button>
+          <a href="https://rzp.io/rzp/yYQceNCc" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Buy Now</a>
         </div>
       </div>
 
@@ -447,25 +455,25 @@
         </div>
         <div class="card-footer">
           <div class="price">₹399 <span>/ year</span></div>
-          <button class="btn btn-primary" onclick="openBuyModal('Excel to Tally XML Suite', '₹399 / year')">Buy Now</button>
+          <a href="https://rzp.io/rzp/FPbpBEN8" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Buy Now</a>
         </div>
       </div>
 
-      <!-- Windows 1 -->
+      <!-- Windows 1 (Free Tool) -->
       <div class="card" data-category="windows">
         <div>
-          <span class="card-tag tag-windows">Windows App</span>
+          <span class="card-tag tag-windows">Windows App • Free</span>
           <h3>Smart Label Printer Pro</h3>
           <p>Batch-crop and print Amazon, Meesho, and Flipkart shipping labels effortlessly on thermal or A4 printers.</p>
           <ul class="feature-list">
             <li>Auto-crop multi-marketplace PDF labels</li>
             <li>Thermal (4x6) & A4 multi-label layouts</li>
-            <li>Fast offline desktop processing</li>
+            <li>Free to use — no license key required</li>
           </ul>
         </div>
         <div class="card-footer">
-          <div class="price">₹299 <span>/ year</span></div>
-          <button class="btn btn-primary" onclick="openBuyModal('Smart Label Printer Pro', '₹299 / year')">Buy Now</button>
+          <div class="price free">Free <span>forever</span></div>
+          <a href="#download-smart-label" onclick="openFreeDownloadModal()" class="btn btn-success">Download Free</a>
         </div>
       </div>
 
@@ -503,14 +511,15 @@
         <p>Operated from Shahganj, Jaunpur, Uttar Pradesh, India (223101)</p>
       </div>
       <div class="footer-col">
-        <h4>Legal & Policies</h4>
+        <h4>Quick Links</h4>
+        <a href="get-license.html">Retrieve License Key</a>
         <a onclick="openPolicy('privacy')">Privacy Policy</a>
         <a onclick="openPolicy('terms')">Terms & Conditions</a>
         <a onclick="openPolicy('refund')">Refund & Cancellation Policy</a>
       </div>
       <div class="footer-col">
         <h4>Contact & Support</h4>
-        <p>Email: sanju26588@gmail.com</p>
+        <p>Email: veltralabs.in@gmail.com</p>
         <p>Support Hours: Mon – Sat, 10:00 AM – 6:00 PM IST</p>
       </div>
     </div>
@@ -541,12 +550,12 @@
       });
     }
 
-    function openBuyModal(productName, price) {
-      document.getElementById('modalTitle').innerText = 'Purchase ' + productName;
+    function openFreeDownloadModal() {
+      document.getElementById('modalTitle').innerText = 'Smart Label Printer Pro (Free Edition)';
       document.getElementById('modalBody').innerHTML = `
-        <p><strong>Plan:</strong> ${price} (Single PC License)</p>
-        <p>Online automated checkout is being activated. Once our payment gateway is live, you will receive your license key instantly via email.</p>
-        <p>For early access or instant UPI activation, email us at <strong>sanju26588@gmail.com</strong> with the product name.</p>
+        <p><strong>Price:</strong> Free — No license key required.</p>
+        <p>Your direct installer link is being prepared for release. For an immediate copy, email <strong>veltralabs.in@gmail.com</strong> with subject <em>"Smart Label Printer Pro Free"</em>.</p>
+        <p>Looking for Tally or GST automation? Check out <strong>Tally Import Light</strong> and <strong>GST 2B & ITC Reconciler</strong> above.</p>
       `;
       document.getElementById('infoModal').classList.add('open');
     }
