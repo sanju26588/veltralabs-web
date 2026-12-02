@@ -1,1 +1,581 @@
-<h1>Welcome to VeltraLabs</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeltraLabs — Smart Automation for Tally, Excel & Windows</title>
+  <meta name="description" content="VeltraLabs builds fast, secure desktop automation tools for TallyPrime, Microsoft Excel, and Windows." />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-light: #1e293b;
+      --border: #263248;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #06b6d4;
+      --success: #10b981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .logo span {
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      align-items: center;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.3rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+      color: #fff;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Hero */
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 5.5rem 1.5rem 4rem;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #93c5fd;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1.15;
+      font-weight: 800;
+      max-width: 820px;
+      margin: 0 auto 1.2rem;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #60a5fa, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.12rem;
+      max-width: 650px;
+      margin: 0 auto 2.2rem;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Trust Stats */
+    .stats {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      padding: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .stat-item h3 { font-size: 1.5rem; color: #fff; }
+    .stat-item p { font-size: 0.85rem; color: var(--muted); }
+
+    /* Section */
+    section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .section-header h2 { font-size: 2rem; margin-bottom: 0.6rem; }
+    .section-header p { color: var(--muted); max-width: 600px; margin: 0 auto; }
+
+    /* Category Filter Tabs */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .tab-btn {
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--primary); }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+    .card-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      width: fit-content;
+    }
+    .tag-tally { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+    .tag-excel { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
+    .tag-windows { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+
+    .card h3 { font-size: 1.25rem; margin-bottom: 0.6rem; }
+    .card p { color: var(--muted); font-size: 0.93rem; margin-bottom: 1.2rem; }
+    .feature-list {
+      list-style: none;
+      margin-bottom: 1.5rem;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+    .feature-list li { margin-bottom: 0.45rem; }
+    .feature-list li::before { content: "✓ "; color: var(--success); font-weight: bold; }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+    }
+    .price { font-size: 1.25rem; font-weight: 800; }
+    .price span { font-size: 0.8rem; font-weight: 400; color: var(--muted); }
+
+    /* Why Us */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .why-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .why-box h4 { font-size: 1.05rem; margin-bottom: 0.5rem; color: #fff; }
+    .why-box p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Footer */
+    footer {
+      background: #070b14;
+      border-top: 1px solid var(--border);
+      padding: 3rem 1.5rem 2rem;
+      margin-top: 3rem;
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .footer-col h4 { margin-bottom: 0.8rem; font-size: 1rem; }
+    .footer-col p, .footer-col a {
+      display: block;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 0.45rem;
+      cursor: pointer;
+    }
+    .footer-col a:hover { color: var(--text); }
+    .copyright {
+      max-width: 1180px;
+      margin: 1.5rem auto 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 620px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 2rem;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.2rem;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    .modal-close:hover { color: #fff; }
+    .modal-box h3 { margin-bottom: 1rem; font-size: 1.35rem; }
+    .modal-box p { color: var(--muted); font-size: 0.92rem; margin-bottom: 0.8rem; }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">Veltra<span>Labs</span></a>
+      <nav class="nav-links">
+        <a href="#products">Products</a>
+        <a href="#why-us">Why VeltraLabs</a>
+        <a href="#contact">Contact</a>
+        <a href="#products" class="btn btn-primary">Explore Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="badge">Built for Indian Businesses, CAs & Power Users</div>
+    <h1>Next-Gen Automation for <span>Tally, Excel & Windows</span></h1>
+    <p>Save hours of manual data entry every week. Fast, offline-first desktop utilities designed for accuracy, speed, and complete data privacy.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn btn-primary">Browse All Software</a>
+      <a href="#contact" class="btn btn-outline">Request Demo / Support</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat-item">
+        <h3>100% Local</h3>
+        <p>Your accounting data never leaves your PC</p>
+      </div>
+      <div class="stat-item">
+        <h3>Direct Sync</h3>
+        <p>Seamless TallyPrime HTTP/XML integration</p>
+      </div>
+      <div class="stat-item">
+        <h3>Instant Key</h3>
+        <p>Automated license delivery after payment</p>
+      </div>
+      <div class="stat-item">
+        <h3>Lightweight</h3>
+        <p>Native Windows apps with zero lag</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Products Section -->
+  <section id="products">
+    <div class="section-header">
+      <h2>Our Software Suite</h2>
+      <p>Choose a category to explore specialized tools built to automate your daily workflow.</p>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="filterProducts('all', this)">All Tools</button>
+      <button class="tab-btn" onclick="filterProducts('tally', this)">Tally Tools</button>
+      <button class="tab-btn" onclick="filterProducts('excel', this)">Excel Utilities</button>
+      <button class="tab-btn" onclick="filterProducts('windows', this)">Windows Apps</button>
+    </div>
+
+    <!-- Product Cards -->
+    <div class="grid" id="productGrid">
+
+      <!-- Tally 1 -->
+      <div class="card" data-category="tally">
+        <div>
+          <span class="card-tag tag-tally">TallyPrime</span>
+          <h3>Tally Import Light</h3>
+          <p>Import bank statements, sales, and purchase entries directly into TallyPrime in seconds without manual typing.</p>
+          <ul class="feature-list">
+            <li>Auto-detect Excel/CSV & PDF bank statements</li>
+            <li>Direct TallyPrime sync via Port 9000</li>
+            <li>Smart ledger mapping & balance verification</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <div class="price">₹499 <span>/ year</span></div>
+          <button class="btn btn-primary" onclick="openBuyModal('Tally Import Light', '₹499 / year')">Buy Now</button>
+        </div>
+      </div>
+
+      <!-- Tally 2 -->
+      <div class="card" data-category="tally">
+        <div>
+          <span class="card-tag tag-tally">TallyPrime + GST</span>
+          <h3>GST 2B & ITC Reconciler</h3>
+          <p>Match your Tally purchase register with GSTR-2A/2B automatically and spot missing or mismatched invoices instantly.</p>
+          <ul class="feature-list">
+            <li>Exact & fuzzy invoice matching</li>
+            <li>Cash & Credit ledger journal automation</li>
+            <li>One-click Excel & PDF reconciliation reports</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <div class="price">₹999 <span>/ year</span></div>
+          <button class="btn btn-primary" onclick="openBuyModal('GST 2B & ITC Reconciler', '₹999 / year')">Buy Now</button>
+        </div>
+      </div>
+
+      <!-- Excel 1 -->
+      <div class="card" data-category="excel">
+        <div>
+          <span class="card-tag tag-excel">Excel Utility</span>
+          <h3>Excel to Tally XML Suite</h3>
+          <p>Convert bulk Excel sheets into ready-to-import Tally XML files for ledgers, stock items, and vouchers.</p>
+          <ul class="feature-list">
+            <li>Bulk Ledger & Stock Item creator</li>
+            <li>Sales Target Splitter & Invoice generator</li>
+            <li>Works with Excel 2019, 2021 & 2024</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <div class="price">₹399 <span>/ year</span></div>
+          <button class="btn btn-primary" onclick="openBuyModal('Excel to Tally XML Suite', '₹399 / year')">Buy Now</button>
+        </div>
+      </div>
+
+      <!-- Windows 1 -->
+      <div class="card" data-category="windows">
+        <div>
+          <span class="card-tag tag-windows">Windows App</span>
+          <h3>Smart Label Printer Pro</h3>
+          <p>Batch-crop and print Amazon, Meesho, and Flipkart shipping labels effortlessly on thermal or A4 printers.</p>
+          <ul class="feature-list">
+            <li>Auto-crop multi-marketplace PDF labels</li>
+            <li>Thermal (4x6) & A4 multi-label layouts</li>
+            <li>Fast offline desktop processing</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <div class="price">₹299 <span>/ year</span></div>
+          <button class="btn btn-primary" onclick="openBuyModal('Smart Label Printer Pro', '₹299 / year')">Buy Now</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Why Us -->
+  <section id="why-us">
+    <div class="section-header">
+      <h2>Why Choose VeltraLabs?</h2>
+      <p>Engineered with practical domain expertise for accountants, e-commerce sellers, and daily PC users.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-box">
+        <h4>Zero Cloud Risk</h4>
+        <p>All tools run locally on your Windows PC. Your financial records and client files are never uploaded to any third-party server.</p>
+      </div>
+      <div class="why-box">
+        <h4>Built for Speed</h4>
+        <p>Process thousands of rows, bank entries, or shipping labels in seconds with clean, distraction-free interfaces.</p>
+      </div>
+      <div class="why-box">
+        <h4>Affordable Pricing</h4>
+        <p>Transparent annual plans with no hidden fees—designed for individual practitioners and growing Indian businesses.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <div class="logo" style="margin-bottom: 0.6rem;">Veltra<span>Labs</span></div>
+        <p>Smart Automation Tools for Tally, Excel & Windows.</p>
+        <p>Operated from Shahganj, Jaunpur, Uttar Pradesh, India (223101)</p>
+      </div>
+      <div class="footer-col">
+        <h4>Legal & Policies</h4>
+        <a onclick="openPolicy('privacy')">Privacy Policy</a>
+        <a onclick="openPolicy('terms')">Terms & Conditions</a>
+        <a onclick="openPolicy('refund')">Refund & Cancellation Policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact & Support</h4>
+        <p>Email: sanju26588@gmail.com</p>
+        <p>Support Hours: Mon – Sat, 10:00 AM – 6:00 PM IST</p>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 VeltraLabs. All rights reserved. TallyPrime is a registered trademark of Tally Solutions Pvt. Ltd. VeltraLabs is an independent software provider.
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="infoModal" onclick="if(event.target === this) closeModal()">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <h3 id="modalTitle">Title</h3>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    function filterProducts(category, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function openBuyModal(productName, price) {
+      document.getElementById('modalTitle').innerText = 'Purchase ' + productName;
+      document.getElementById('modalBody').innerHTML = `
+        <p><strong>Plan:</strong> ${price} (Single PC License)</p>
+        <p>Online automated checkout is being activated. Once our payment gateway is live, you will receive your license key instantly via email.</p>
+        <p>For early access or instant UPI activation, email us at <strong>sanju26588@gmail.com</strong> with the product name.</p>
+      `;
+      document.getElementById('infoModal').classList.add('open');
+    }
+
+    const policies = {
+      privacy: {
+        title: 'Privacy Policy',
+        body: '<p>VeltraLabs respects your privacy. All our desktop applications process your Tally, Excel, and PDF files locally on your computer. We do not collect, store, or transmit your financial or accounting data.</p><p>We only collect your name, email address, and payment reference during checkout to generate your software license key and provide customer support.</p>'
+      },
+      terms: {
+        title: 'Terms & Conditions',
+        body: '<p>By purchasing or downloading software from VeltraLabs, you are granted a non-exclusive, non-transferable license to use the software on the authorized number of Windows PCs.</p><p>Reverse engineering, cracking, or redistributing our binaries without written permission is strictly prohibited.</p>'
+      },
+      refund: {
+        title: 'Refund & Cancellation Policy',
+        body: '<p>Because our products are digital software licenses delivered electronically, all sales are generally final once a license key is activated.</p><p>However, if the software fails to work due to a verified technical issue on our end that our support team cannot resolve within 7 days of purchase, we will issue a full refund to your original payment method within 5–7 business days.</p>'
+      }
+    };
+
+    function openPolicy(type) {
+      document.getElementById('modalTitle').innerText = policies[type].title;
+      document.getElementById('modalBody').innerHTML = policies[type].body;
+      document.getElementById('infoModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('infoModal').classList.remove('open');
+    }
+  </script>
+
+</body>
+</html>
