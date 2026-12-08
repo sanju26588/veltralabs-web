@@ -479,6 +479,108 @@
       .nav-actions .btn-hide-sm { display: none; }
       .comp-table th, .comp-table td { padding: 11px 10px; font-size: 0.84rem; }
     }
+
+    /* v2.1 UPGRADES: LAUNCH PRICE STRIKETHROUGH, SOFTWARE-MATCHED HERO, XML SUITE CARD */
+    .nav-links { gap: 18px; }
+    .nav-links a { white-space: nowrap; font-size: 0.88rem; }
+    .btn-login-nav {
+      background: rgba(56, 189, 248, 0.14); color: #7DD3FC;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      white-space: nowrap;
+    }
+    .btn-login-nav:hover { background: rgba(56, 189, 248, 0.26); color: #FFFFFF; transform: translateY(-1px); }
+
+    .mock-suite-big {
+      background: #F0FDF4; color: var(--slate-900);
+      border: 2px solid #059669; border-top: 5px solid #059669;
+      border-radius: 12px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .mock-ribbon {
+      background: #065F46; color: #FEF08A; font-size: 0.65rem; font-weight: 800;
+      text-align: center; padding: 3px 6px; border-radius: 5px; margin-bottom: 8px;
+      letter-spacing: 0.3px;
+    }
+    .mock-card-hdr { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+    .mock-pill-sq {
+      min-width: 48px; padding: 4px 5px; border-radius: 7px; color: #FFFFFF;
+      font-weight: 800; font-size: 0.64rem; line-height: 1.15; text-align: center; flex-shrink: 0;
+    }
+    .mock-pill-sq.green { background: #059669; }
+    .mock-pill-sq.blue { background: #2563EB; font-size: 0.76rem; padding: 7px 6px; }
+    .mock-pill-sq.purple { background: #7C3AED; font-size: 0.76rem; padding: 7px 6px; }
+    .mock-suite-big h4 { font-size: 0.92rem; color: #0F172A; margin: 0 0 1px; line-height: 1.2; }
+    .mock-subtag { font-size: 0.68rem; color: #475569; font-weight: 700; }
+    .mock-feat-box {
+      background: #FFFFFF; border: 1px solid #A7F3D0; border-left: 3px solid #059669;
+      border-radius: 8px; padding: 8px 9px; margin-bottom: 8px;
+    }
+    .mock-suite-big ul { list-style: none; font-size: 0.71rem; color: #1E293B; margin: 0; font-weight: 600; }
+    .mock-suite-big li { margin-bottom: 3px; }
+    .mock-bonus {
+      font-size: 0.66rem; font-weight: 700; padding: 3px 7px; border-radius: 5px; margin-top: 4px;
+    }
+    .mock-bonus.til { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+    .mock-bonus.xml { background: #F5F3FF; color: #6D28D9; border: 1px solid #DDD6FE; }
+    .mock-suite-sm { padding: 10px 11px; }
+    .mock-suite-sm.purple { border-top: 4px solid #7C3AED; }
+    .mock-mini-list { list-style: none; font-size: 0.69rem; color: #334155; font-weight: 600; margin: 4px 0 6px; }
+    .mock-mini-list li { margin-bottom: 2px; }
+    .mock-price-row {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 5px;
+      padding-top: 5px; border-top: 1px dashed #CBD5E1;
+    }
+    .mock-mrp { text-decoration: line-through; color: #94A3B8; font-size: 0.74rem; font-weight: 700; }
+    .mock-launch-tag {
+      font-size: 0.61rem; font-weight: 800; padding: 2px 5px; border-radius: 4px;
+      background: #FEF3C7; color: #92400E; text-transform: uppercase;
+    }
+
+    /* PRICING LAUNCH DISCOUNT */
+    .plan-mrp-row {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 2px;
+    }
+    .mrp-strike {
+      text-decoration: line-through; color: #94A3B8; font-size: 1.05rem; font-weight: 700;
+    }
+    .launch-off-pill {
+      display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.3px;
+      background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B;
+      padding: 2px 8px; border-radius: 999px; text-transform: uppercase;
+    }
+    .sec-mrp { text-decoration: line-through; opacity: 0.65; margin-right: 4px; }
+
+    /* XML SUITE PREVIEW MOCKUP (PURPLE THEME) */
+    .xml-preview {
+      background: var(--white); border-radius: 16px; border: 1px solid #DDD6FE;
+      box-shadow: var(--shadow-lg); overflow: hidden;
+    }
+    .xml-head {
+      background: linear-gradient(135deg, #4C1D95, #6D28D9); color: var(--white);
+      padding: 14px 18px; display: flex; align-items: center; justify-content: space-between;
+      font-weight: 700; font-size: 0.92rem; gap: 8px; flex-wrap: wrap;
+    }
+    .xml-pill {
+      background: rgba(255, 255, 255, 0.16); color: #F5F3FF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-size: 0.74rem; padding: 3px 10px; border-radius: 999px; font-weight: 700;
+    }
+    .xml-body { padding: 18px; }
+    .xml-files-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .xml-file-box {
+      background: #F5F3FF; border: 1px solid #C4B5FD; border-radius: 10px; padding: 12px;
+    }
+    .xml-file-box small { display: block; font-size: 0.68rem; font-weight: 800; color: #6D28D9; text-transform: uppercase; margin-bottom: 3px; }
+    .xml-file-box strong { display: block; font-size: 0.86rem; color: #1E1B4B; font-family: ui-monospace, Consolas, monospace; margin-bottom: 4px; }
+    .xml-file-box span { font-size: 0.76rem; color: #475569; line-height: 1.35; display: block; }
+    .xml-steps-bar {
+      background: #ECFDF5; border: 1px solid #6EE7B7; border-radius: 10px;
+      padding: 10px 14px; font-size: 0.82rem; font-weight: 700; color: #065F46;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    @media (max-width: 640px) {
+      .xml-files-grid { grid-template-columns: 1fr; }
+    }
+
   </style>
 </head>
 <body>
@@ -495,16 +597,15 @@
       </a>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="#direct-push">Direct Push</a></li>
         <li><a href="#gst-audit">GST Audit Suite</a></li>
-        <li><a href="#bank-import">Bank &amp; Import Light</a></li>
+        <li><a href="#bank-import">Tally Import Light</a></li>
+        <li><a href="#xml-suite">XML Suite</a></li>
         <li><a href="#safety-undo">Safety &amp; Undo</a></li>
-        <li><a href="#screenshots">Interface</a></li>
         <li><a href="#pricing">Pricing</a></li>
-        <li><a href="get-license.html">Get License</a></li>
       </ul>
 
       <div class="nav-actions">
+        <a href="get-license.html" class="btn btn-login-nav btn-sm">🔐 Customer Login</a>
         <a href="https://github.com/sanju26588/veltralabs-web/releases/latest/download/VeltraLabs_Automation_Suite_Setup.exe" class="btn btn-primary btn-sm">⬇️ Free Demo</a>
         <a href="#pricing" class="btn btn-outline-light btn-sm btn-hide-sm">Buy Now</a>
         <button class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">☰</button>
@@ -516,24 +617,24 @@
   <header class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="eyebrow">⚡ New v2.0 Release • Built for Indian CAs, Accountants &amp; Businesses</div>
+        <div class="eyebrow">⚡ New v2.1 Release • Built for Indian CAs, Accountants &amp; Businesses</div>
         <h1>Direct Push to TallyPrime — <span>Zero XML Hassle, 100% Matched GST &amp; Bank Books</span></h1>
         <p class="hero-lead">
           Turn multi-day Tally entry and GST reconciliation work into 1-click automation.
-          Push unlimited missing Sales (B2B), Purchase, Credit/Debit Notes, Cash Ledger &amp; Bank entries directly into TallyPrime — protected by <strong>Fast Auto ZIP Backup &amp; 1-Click Undo</strong>.
+          Import official GST Portal files directly &amp; push unlimited missing Sales (B2B), Purchase, Credit/Debit Notes, Cash Ledger &amp; Bank entries into TallyPrime — protected by <strong>Fast Auto ZIP Backup &amp; 1-Click Undo</strong>.
         </p>
 
         <div class="hero-ctas">
           <a href="https://github.com/sanju26588/veltralabs-web/releases/latest/download/VeltraLabs_Automation_Suite_Setup.exe" class="btn btn-primary btn-lg">
-            ⬇️ Download Windows Setup (45 MB)
+            ⬇️ Download Windows Setup
           </a>
           <a href="#pricing" class="btn btn-outline-light btn-lg">
-            🔑 View Plans (Starts ₹399/Yr)
+            🔥 Launch Plans (50% OFF • Starts ₹399/Yr)
           </a>
         </div>
 
         <div class="smartscreen-tip">
-          💡 Windows 10/11 Standalone Installer (No Python Required). If SmartScreen appears on first run, click <strong>More info → Run anyway</strong>.
+          💡 Windows 10/11 Standalone Installer — Ready to Run. If SmartScreen appears on first run, click <strong>More info → Run anyway</strong>.
         </div>
 
         <div class="trust-strip">
@@ -544,12 +645,12 @@
         </div>
       </div>
 
-      <!-- NEW 3-CARD INTERFACE PREVIEW -->
+      <!-- SOFTWARE-MATCHED 3-CARD INTERFACE PREVIEW (GREEN / BLUE / PURPLE) -->
       <div class="hero-card">
         <div class="mock-topbar">
           <div class="mock-brand">
             <img src="assets/veltra_logo.png" alt="VeltraLabs" />
-            <span>VELTRALABS SUITE v2.0</span>
+            <span>VELTRALABS SUITE v2.1</span>
           </div>
           <span class="mock-status">● TallyPrime Live</span>
         </div>
@@ -557,93 +658,89 @@
         <div class="mock-3grid">
           <div class="mock-suite-big">
             <div>
-              <span class="mock-badge" style="background:#FBBF24;color:#0F172A;">⭐ Flagship All-in-One</span>
-              <h4>Complete GST Audit Suite</h4>
-              <ul>
-                <li>✔ Invoice-Wise Sales &amp; 1-Click B2B Push</li>
-                <li>✔ Purchase + CN/DN Match (Unlimited)</li>
-                <li>✔ Mismatch Summary + 1-Click Fix</li>
-                <li>✔ 1-Click Cash Ledger, IGST &amp; Round-Off</li>
-                <li>✔ Includes Tally Import Light + XML Suite</li>
-              </ul>
+              <div class="mock-ribbon">🏆 ALL-IN-ONE — सब कुछ एक ही लाइसेंस में</div>
+              <div class="mock-card-hdr">
+                <div class="mock-pill-sq green">GSTR-3B<br>GSTR-2A<br>GSTR-2B</div>
+                <div>
+                  <h4>Complete GST Audit Suite</h4>
+                  <div class="mock-subtag">All-in-One GST Suite</div>
+                </div>
+              </div>
+              <div class="mock-feat-box">
+                <ul>
+                  <li>✔ Purchase Recon (2A / 2B / 3B)</li>
+                  <li>✔ Sales Recon (Books vs 3B)</li>
+                  <li>✔ GST Balance Match (Cash &amp; Credit)</li>
+                  <li>✔ Official GST Portal Auto-Importer</li>
+                  <li>✔ Direct Missing Bills Push to Tally</li>
+                </ul>
+                <div class="mock-bonus til">★ Includes Tally Import Light (Direct Push)</div>
+                <div class="mock-bonus xml">★ Includes Excel to Tally XML Suite</div>
+              </div>
             </div>
-            <div class="mock-price" style="color:#FDE68A;">₹999 / Year</div>
+            <div class="mock-price-row">
+              <span class="mock-mrp">₹1,999</span>
+              <span class="mock-price" style="color:#059669;margin-top:0;">₹999 / Year</span>
+              <span class="mock-launch-tag">Launch Price</span>
+            </div>
           </div>
 
           <div class="mock-suite-stack">
             <div class="mock-suite-sm blue">
-              <span class="mock-badge" style="background:#DBEAFE;color:#1D4ED8;">Direct Push</span>
-              <h4>Tally Import Light</h4>
-              <p>Smart Bank Auto-Balance (Excel + Free PDF), Excel Sales/Purchase with Duplicate Skip, Journal &amp; Masters.</p>
-              <div class="mock-price" style="color:#1D4ED8;">₹499 / Year</div>
+              <div class="mock-card-hdr">
+                <div class="mock-pill-sq blue">TIL</div>
+                <div>
+                  <h4>Tally Import Light</h4>
+                  <div class="mock-subtag">Direct Tally Push + XML</div>
+                </div>
+              </div>
+              <ul class="mock-mini-list">
+                <li>✔ Bank Statement to Tally (+ Free PDF)</li>
+                <li>✔ Excel Sales &amp; Purchase (Dup Skip)</li>
+                <li>✔ Journal Vouchers &amp; Master Ledger</li>
+              </ul>
+              <div class="mock-price-row">
+                <span class="mock-mrp">₹999</span>
+                <span class="mock-price" style="color:#1D4ED8;margin-top:0;">₹499 / Year</span>
+                <span class="mock-launch-tag">Launch Price</span>
+              </div>
             </div>
-            <div class="mock-suite-sm amber">
-              <span class="mock-badge" style="background:#FEF3C7;color:#B45309;">Offline XML</span>
-              <h4>Excel to Tally XML Suite</h4>
-              <p>Pure Tally-verified Vouchers XML + Auto NewMasters XML generator for offline import.</p>
-              <div class="mock-price" style="color:#B45309;">₹399 / Year</div>
+
+            <div class="mock-suite-sm purple">
+              <div class="mock-card-hdr">
+                <div class="mock-pill-sq purple">XML</div>
+                <div>
+                  <h4>Excel to Tally XML Suite</h4>
+                  <div class="mock-subtag">Offline XML Export Only</div>
+                </div>
+              </div>
+              <ul class="mock-mini-list">
+                <li>✔ Bank Statement to Tally (XML)</li>
+                <li>✔ Excel Sales &amp; Purchase (XML)</li>
+                <li>✔ Journal Vouchers &amp; Masters (XML)</li>
+              </ul>
+              <div class="mock-price-row">
+                <span class="mock-mrp">₹799</span>
+                <span class="mock-price" style="color:#6D28D9;margin-top:0;">₹399 / Year</span>
+                <span class="mock-launch-tag">Launch Price</span>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="mock-footer-bar">
           <span>🛡️ Built-in Safety/Undo &amp; Multi-User Port Scanner</span>
-          <span>1-Click Reverse ↩️</span>
+          <span>🔄 PC Shift Ready</span>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- SECTION 1: DIRECT PUSH TO TALLY (MAIN USP) -->
-  <section id="direct-push">
-    <div class="container">
-      <div class="sec-head">
-        <span class="sec-tag">Core Advantage • Why VeltraLabs</span>
-        <h2>Why Accountants Switch to Direct Push to TallyPrime</h2>
-        <p>Stop juggling broken XML files, missing ledger errors, and accidental double entries. VeltraLabs talks directly to your open TallyPrime company in real time.</p>
-      </div>
-
-      <div class="comp-wrap">
-        <table class="comp-table">
-          <thead>
-            <tr>
-              <th>Workflow Step</th>
-              <th>❌ Traditional Manual XML Import</th>
-              <th>✅ VeltraLabs Direct Push to Tally</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Masters &amp; Ledgers</td>
-              <td>Manual Masters XML creation first; import fails if even 1 Party or Stock Item is missing.</td>
-              <td>Auto-checks live Tally Masters &amp; automatically creates missing Parties, Ledgers, Stock Items &amp; Voucher Types.</td>
-            </tr>
-            <tr>
-              <td>Duplicate Entry Risk</td>
-              <td>Re-importing an Excel file creates duplicate invoices &amp; bank entries across your books.</td>
-              <td><strong>Smart Duplicate Shield:</strong> Reads existing Tally vouchers (<code>Party + Invoice No.</code> / Bank Date+Amount) &amp; auto-skips duplicates.</td>
-            </tr>
-            <tr>
-              <td>Multi-Company &amp; Virtual PC</td>
-              <td>Easy to import into the wrong open company; Port 9000 conflicts on multi-user RDP servers.</td>
-              <td>Live <strong>Working Company Selector</strong> + built-in <strong>Tally Port Scanner</strong> with Cross-User Session Lock.</td>
-            </tr>
-            <tr>
-              <td>Mistake Recovery</td>
-              <td>Must manually hunt &amp; delete hundreds of vouchers one by one if the wrong sheet was imported.</td>
-              <td><strong>Fast Auto ZIP Backup (1–3 sec) + 1-Click Undo:</strong> Reverse an entire pushed batch from Tally in 1 click!</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
   <!-- SECTION 2: COMPLETE GST AUDIT SUITE DEEP-DIVE -->
   <section id="gst-audit" class="sec-alt">
     <div class="container">
       <div class="sec-head">
-        <span class="sec-tag green">Flagship Product • ₹999 / Year</span>
+        <span class="sec-tag green">Product 1 • Flagship All-in-One • Launch Price: <span class="sec-mrp">₹1,999</span> ₹999 / Year (50% OFF)</span>
         <h2>Complete GST Audit Suite — Invoice-Wise Recon &amp; 1-Click Full-Year Push</h2>
         <p>Match your entire year's GST Portal data against TallyPrime books at invoice level and resolve every gap directly inside Tally — with <strong>zero entry count limits</strong>.</p>
       </div>
@@ -679,8 +776,8 @@
 
         <div class="feat-card">
           <div class="feat-ico ico-cyan">📊</div>
-          <h3>3-Way GST Balance &amp; Audit Excel Reports</h3>
-          <p>Side-by-side Period Summary &amp; Drill-Down across <strong>Sales vs 3B</strong>, <strong>Purchase 2A/2B vs Books vs 3B</strong>, and <strong>Cash &amp; Credit Ledger Balance Match</strong> — export color-coded Audit Excel reports for clients in 1 click.</p>
+          <h3>Official GST Portal Importer + 3-Way Audit Excel</h3>
+          <p>Drop official <code>gst.gov.in</code> files directly (<strong>GSTR-3B PDF, GSTR-1/IFF, 2B JSON, 2A ZIP/Excel, Cash &amp; Credit CSV</strong>) with Single-Company Safety Lock, then match Books vs Portal and export color-coded Audit Excel reports in 1 click.</p>
           <span class="feat-hi">✔ Client-Ready Audit Excel</span>
         </div>
 
@@ -691,6 +788,11 @@
           <span class="feat-hi">✔ All-in-One Best Value</span>
         </div>
       </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px;">
+        <a href="https://github.com/sanju26588/veltralabs-web/releases/latest/download/VeltraLabs_Automation_Suite_Setup.exe" class="btn btn-primary">⬇️ Test GST Audit Suite Free</a>
+        <a href="https://rzp.io/rzp/yOH9Wr0L" target="_blank" rel="noopener" class="btn btn-blue">🔥 Buy Complete GST Suite — <s style="opacity:0.7;margin-right:4px;">₹1,999</s> ₹999/Yr</a>
+      </div>
     </div>
   </section>
 
@@ -699,7 +801,7 @@
     <div class="container">
       <div class="split-grid">
         <div>
-          <span class="sec-tag purple">Tally Import Light • ₹499 / Year</span>
+          <span class="sec-tag">Product 2 • Tally Import Light • Launch Price: <span class="sec-mrp">₹999</span> ₹499 / Year (50% OFF)</span>
           <h2 style="font-size:clamp(1.6rem,2.6vw,2.25rem);font-weight:800;line-height:1.2;margin-bottom:12px;">
             Smart Bank Statement to Tally — Zero Manual Entry, Guaranteed Equal Balance
           </h2>
@@ -728,7 +830,7 @@
 
           <div style="display:flex;flex-wrap:wrap;gap:10px;">
             <a href="https://github.com/sanju26588/veltralabs-web/releases/latest/download/VeltraLabs_Automation_Suite_Setup.exe" class="btn btn-primary">⬇️ Test Bank Sync Free</a>
-            <a href="https://rzp.io/rzp/6R6ZMY3Z" target="_blank" rel="noopener" class="btn btn-blue">Buy Tally Import Light — ₹499/Yr</a>
+            <a href="https://rzp.io/rzp/6R6ZMY3Z" target="_blank" rel="noopener" class="btn btn-blue">🔥 Buy Tally Import Light — <s style="opacity:0.75;margin-right:4px;">₹999</s> ₹499/Yr</a>
           </div>
         </div>
 
@@ -781,6 +883,136 @@
     </div>
   </section>
 
+  <!-- SECTION 3: EXCEL TO TALLY XML SUITE — FULL DETAILED SPOTLIGHT -->
+  <section id="xml-suite" class="sec-alt">
+    <div class="container">
+      <div class="split-grid">
+        <div>
+          <span class="sec-tag purple">Product 3 • Excel to Tally XML Suite • Launch Price: <span class="sec-mrp">₹799</span> ₹399 / Year (50% OFF)</span>
+          <h2 style="font-size:clamp(1.6rem,2.6vw,2.25rem);font-weight:800;line-height:1.2;margin-bottom:12px;">
+            Excel to Tally XML Suite — Pure Offline Tally-Verified XML Generator
+          </h2>
+          <p style="color:var(--slate-600);font-size:1rem;">
+            Ideal for accountants, data-entry teams, and remote offices who prefer clean offline XML files instead of connecting to live Tally ports. Generate error-free Voucher &amp; Master XMLs in seconds and import into any TallyPrime or Tally.ERP 9 system anytime.
+          </p>
+
+          <ul class="check-list">
+            <li>
+              <span class="check-dot" style="background:#EDE9FE;color:#6D28D9;">✓</span>
+              <div><strong>All 5 Accounting Modules Included:</strong> Convert <strong>Bank Statements (Excel/CSV + Free Direct Bank PDF)</strong>, <strong>25-Column Excel Sales</strong>, <strong>Excel Purchase</strong> (Item &amp; Accounting Invoice), <strong>Journal / Contra / Payment / Receipt Vouchers</strong>, and <strong>Bulk Ledger &amp; Stock Item Masters</strong> into ready-to-import Tally XML.</div>
+            </li>
+            <li>
+              <span class="check-dot" style="background:#EDE9FE;color:#6D28D9;">✓</span>
+              <div><strong>Auto Companion <code>_NewMasters.xml</code> (Zero Import Failure):</strong> Along with your voucher file, VeltraLabs automatically generates a clean companion Masters XML containing all Party Ledgers, GSTINs, States, Tax Ledgers &amp; Stock Items so Tally never rejects your import due to missing masters.</div>
+            </li>
+            <li>
+              <span class="check-dot" style="background:#EDE9FE;color:#6D28D9;">✓</span>
+              <div><strong>100% Offline &amp; Shareable Workflow:</strong> No Tally port or live connection required while preparing files — create XMLs on your laptop or home PC and send them over WhatsApp/Email to your office or client's Tally system for standard <code>Alt+O → Import</code>.</div>
+            </li>
+            <li>
+              <span class="check-dot" style="background:#EDE9FE;color:#6D28D9;">✓</span>
+              <div><strong>TallyPrime &amp; Tally.ERP 9 Compatible + Easy Upgrade:</strong> Strict XML schema validation with proper GST rate slabs, HSN codes, Narration, and Voucher numbering. Upgrade anytime to Tally Import Light or Complete GST Audit Suite inside the same app.</div>
+            </li>
+          </ul>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a href="https://github.com/sanju26588/veltralabs-web/releases/latest/download/VeltraLabs_Automation_Suite_Setup.exe" class="btn btn-primary">⬇️ Test XML Suite Free</a>
+            <a href="https://rzp.io/rzp/KGRL888" target="_blank" rel="noopener" class="btn btn-purple">🔥 Buy XML Suite — <s style="opacity:0.75;margin-right:4px;">₹799</s> ₹399/Yr</a>
+          </div>
+        </div>
+
+        <!-- LIVE OFFLINE XML GENERATOR VISUAL MOCKUP -->
+        <div class="xml-preview">
+          <div class="xml-head">
+            <span>📦 Offline Tally XML Generator Suite</span>
+            <span class="xml-pill">TallyPrime &amp; ERP 9 Ready</span>
+          </div>
+          <div class="xml-body">
+            <div class="bp-select" style="border-color:#DDD6FE;background:#FAF5FF;">
+              <span>Source File: <strong>Sales_Purchase_Bank_FY26.xlsx</strong></span>
+              <span style="color:#6D28D9;">Schema Verified ✓</span>
+            </div>
+
+            <div class="xml-files-grid">
+              <div class="xml-file-box">
+                <small>FILE 1 • AUTO MASTERS</small>
+                <strong>_NewMasters.xml</strong>
+                <span>Auto-bundles Party Ledgers, GSTIN, State, Tax Ledgers &amp; Stock Items — import first for 0 errors.</span>
+              </div>
+              <div class="xml-file-box">
+                <small>FILE 2 • VOUCHERS XML</small>
+                <strong>Tally_Vouchers.xml</strong>
+                <span>Pure Tally-verified Sales, Purchase, Bank &amp; Journal vouchers with exact GST &amp; Round-Off totals.</span>
+              </div>
+            </div>
+
+            <div class="xml-steps-bar">
+              <span>✅ Import in Tally: Alt+O → Import → Transactions / Masters</span>
+              <span style="background:#059669;color:#FFFFFF;padding:3px 9px;border-radius:6px;font-size:0.73rem;">100% OFFLINE</span>
+            </div>
+
+            <div style="margin-top:14px;font-size:0.82rem;color:#475569;font-weight:600;">
+              All 5 Modules Included in Excel to Tally XML Suite:
+            </div>
+            <div class="bp-extra-mods">
+              <span class="mini-chip">🏦 Bank Excel/CSV XML</span>
+              <span class="mini-chip">📄 Bank PDF XML (FREE)</span>
+              <span class="mini-chip">📤 Excel Sales XML</span>
+              <span class="mini-chip">📥 Excel Purchase XML</span>
+              <span class="mini-chip">📝 Journal Vouchers XML</span>
+              <span class="mini-chip">👥 Bulk Masters XML</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: DIRECT PUSH TO TALLY (MAIN USP) -->
+  <section id="direct-push">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Compare Workflows • Choose What Fits You</span>
+        <h2>Offline XML Suite (₹399) vs Direct Push to TallyPrime (₹499 / ₹999)</h2>
+        <p>Stop juggling broken XML files, missing ledger errors, and accidental double entries. VeltraLabs talks directly to your open TallyPrime company in real time.</p>
+      </div>
+
+      <div class="comp-wrap">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>Workflow Step</th>
+              <th>❌ Traditional Manual XML Import</th>
+              <th>✅ VeltraLabs Direct Push to Tally</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Masters &amp; Ledgers</td>
+              <td>Manual Masters XML creation first; import fails if even 1 Party or Stock Item is missing.</td>
+              <td>Auto-checks live Tally Masters &amp; automatically creates missing Parties, Ledgers, Stock Items &amp; Voucher Types.</td>
+            </tr>
+            <tr>
+              <td>Duplicate Entry Risk</td>
+              <td>Re-importing an Excel file creates duplicate invoices &amp; bank entries across your books.</td>
+              <td><strong>Smart Duplicate Shield:</strong> Reads existing Tally vouchers (<code>Party + Invoice No.</code> / Bank Date+Amount) &amp; auto-skips duplicates.</td>
+            </tr>
+            <tr>
+              <td>Multi-Company &amp; Virtual PC</td>
+              <td>Easy to import into the wrong open company; Port 9000 conflicts on multi-user RDP servers.</td>
+              <td>Live <strong>Working Company Selector</strong> + built-in <strong>Tally Port Scanner</strong> with Cross-User Session Lock.</td>
+            </tr>
+            <tr>
+              <td>Mistake Recovery</td>
+              <td>Must manually hunt &amp; delete hundreds of vouchers one by one if the wrong sheet was imported.</td>
+              <td><strong>Fast Auto ZIP Backup (1–3 sec) + 1-Click Undo:</strong> Reverse an entire pushed batch from Tally in 1 click!</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <!-- SECTION 4: 3-LAYER TALLY SAFETY & 1-CLICK UNDO -->
   <section id="safety-undo" class="sec-dark">
     <div class="container">
@@ -821,7 +1053,7 @@
     <div class="container">
       <div class="sec-head">
         <span class="sec-tag">Real Software Interface</span>
-        <h2>Explore the New VeltraLabs v2.0 Workspace</h2>
+        <h2>Explore the New VeltraLabs v2.1 Workspace</h2>
         <p>Clean, high-speed desktop interface built specifically for Indian GST and Tally workflows. Click any screenshot to zoom in.</p>
       </div>
 
@@ -845,38 +1077,46 @@
   <section id="pricing">
     <div class="container">
       <div class="sec-head">
-        <span class="sec-tag green">Simple Annual Plans • Instant Auto-Delivery</span>
+        <span class="sec-tag green">🔥 Special Launch Offer • 50% OFF Annual Plans</span>
         <h2>Choose Your VeltraLabs License</h2>
-        <p>Start with our Unlimited-Time Free Demo. Activate any license live inside the software — no reinstall required.</p>
+        <p>Start with our Unlimited-Time Free Demo. Activate any license live inside the software — with Tally-Style PC Shift &amp; OTP Customer Portal included.</p>
       </div>
 
       <div class="pricing-grid">
         <!-- PLAN 1: XML SUITE -->
         <div class="price-card">
           <div class="plan-name">Excel to Tally XML Suite</div>
-          <div class="plan-desc">Best for users who prefer pure offline Tally XML files without direct HTTP push.</div>
+          <div class="plan-desc">Best for accountants &amp; remote teams who prefer pure offline Tally XML files across all 5 modules.</div>
+          <div class="plan-mrp-row">
+            <span class="mrp-strike">₹799</span>
+            <span class="launch-off-pill">🔥 Launch Price • 50% OFF</span>
+          </div>
           <div class="plan-price">
             <span class="amt">₹399</span>
             <span class="per">/ Year</span>
           </div>
           <ul class="plan-list">
             <li>✅ Pure Tally-Verified Vouchers XML Export</li>
-            <li>✅ Auto Companion <code>_NewMasters.xml</code></li>
-            <li>✅ Bank Statement (Excel/CSV + Free PDF) XML</li>
+            <li>✅ Auto Companion <code>_NewMasters.xml</code> (Zero Errors)</li>
+            <li>✅ Bank Statement (Excel/CSV + Free Bank PDF) XML</li>
             <li>✅ 25-Col Excel Sales &amp; Purchase XML (Item/Accounting)</li>
-            <li>✅ Journal Vouchers, Bulk Masters &amp; Sales Splitter XML</li>
+            <li>✅ Journal Vouchers &amp; Bulk Masters XML</li>
+            <li>✅ Works 100% Offline (TallyPrime &amp; Tally.ERP 9)</li>
             <li class="muted">🔒 Direct Push to TallyPrime (Upgrade to Light/GST)</li>
-            <li class="muted">🔒 GST 2A/2B/3B Audit &amp; Auto Bank Balance Sync</li>
           </ul>
-          <a href="https://rzp.io/rzp/KGRL888" target="_blank" rel="noopener" class="btn btn-blue" style="width:100%;">
-            Buy XML Suite — ₹399
+          <a href="https://rzp.io/rzp/KGRL888" target="_blank" rel="noopener" class="btn btn-purple" style="width:100%;">
+            Buy XML Suite — ₹399 (Launch Price)
           </a>
         </div>
 
         <!-- PLAN 2: TALLY IMPORT LIGHT -->
         <div class="price-card">
           <div class="plan-name">Tally Import Light</div>
-          <div class="plan-desc">Full Direct Push to TallyPrime + Smart Auto-Balance Bank Sync + Duplicate Shield.</div>
+          <div class="plan-desc">Full Direct Push to TallyPrime + Smart Auto-Balance Bank Sync + Duplicate Shield + Offline XML.</div>
+          <div class="plan-mrp-row">
+            <span class="mrp-strike">₹999</span>
+            <span class="launch-off-pill">🔥 Launch Price • 50% OFF</span>
+          </div>
           <div class="plan-price">
             <span class="amt">₹499</span>
             <span class="per">/ Year</span>
@@ -887,11 +1127,11 @@
             <li>✅ Live Before &amp; After Closing Balance Summary on Screen</li>
             <li>✅ <strong>Direct Bank PDF to Tally FREE</strong></li>
             <li>✅ Excel Sales &amp; Purchase with <strong>Duplicate Entry Skip</strong></li>
-            <li>✅ Journal Vouchers, Bulk Masters &amp; Sales Splitter</li>
+            <li>✅ Journal Vouchers &amp; Bulk Masters</li>
             <li>✅ <strong>3-Layer Safety, Fast Auto ZIP Backup &amp; 1-Click Undo</strong></li>
           </ul>
-          <a href="https://rzp.io/rzp/6R6ZMY3Z" target="_blank" rel="noopener" class="btn btn-purple" style="width:100%;">
-            Buy Tally Import Light — ₹499
+          <a href="https://rzp.io/rzp/6R6ZMY3Z" target="_blank" rel="noopener" class="btn btn-blue" style="width:100%;">
+            Buy Tally Import Light — ₹499 (Launch Price)
           </a>
         </div>
 
@@ -899,33 +1139,37 @@
         <div class="price-card featured">
           <div class="popular-tag">⭐ MOST POPULAR • ALL-IN-ONE</div>
           <div class="plan-name">Complete GST Audit Suite</div>
-          <div class="plan-desc">Complete 3-Way GST Audit + Unlimited 1-Click Missing Entries + Full Tally Import Light included!</div>
+          <div class="plan-desc">Complete 3-Way GST Audit + Official GST Portal Importer + Unlimited 1-Click Push + Tally Import Light included!</div>
+          <div class="plan-mrp-row">
+            <span class="mrp-strike">₹1,999</span>
+            <span class="launch-off-pill">🔥 Launch Price • 50% OFF</span>
+          </div>
           <div class="plan-price">
             <span class="amt">₹999</span>
             <span class="per">/ Year</span>
           </div>
           <ul class="plan-list">
+            <li>✅ <strong>Official GST Portal Auto-Importer</strong> (3B PDF, 2B JSON, 2A ZIP, Cash/Credit CSV)</li>
             <li>✅ <strong>Invoice-Wise Sales Match &amp; 1-Click Full-Year B2B Push</strong></li>
             <li>✅ <strong>Purchase + Credit Note &amp; Debit Note Match</strong> (2A/2B vs Books)</li>
             <li>✅ <strong>1-Click Unlimited Missing Push</strong> (2 or 2,000+ bills — No Limit!)</li>
-            <li>✅ Invoice Mismatch Summary (Inv#, Date, Tax) + 1-Click Fix</li>
-            <li>✅ <strong>1-Click Cash Ledger, IGST Transfer &amp; Round-Off Push</strong></li>
+            <li>✅ Invoice Mismatch Summary + <strong>1-Click Cash Ledger, IGST &amp; Round-Off</strong></li>
             <li>✅ Full Year Audit &amp; Color-Coded Excel Report Exports</li>
             <li>✅ <strong>Includes Full Tally Import Light + XML Suite FREE!</strong></li>
           </ul>
-          <a href="https://rzp.io/yOH9Wr0L" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">
-            Buy Complete GST Suite — ₹999
+          <a href="https://rzp.io/rzp/yOH9Wr0L" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">
+            Buy Complete GST Suite — ₹999 (Launch Price)
           </a>
         </div>
       </div>
 
-      <!-- AUTOMATED LICENSE DELIVERY STRIP -->
+      <!-- AUTOMATED LICENSE DELIVERY & CUSTOMER PORTAL STRIP -->
       <div class="auto-license-strip">
         <div>
-          <strong>⚡ 100% Automated Instant License Delivery (24×7)</strong>
-          <p>Pay securely via Razorpay (UPI / Card / NetBanking) → Receive your License Key instantly via Email &amp; our License Portal → Click <strong>🔑 Activate</strong> inside the app for immediate unlock!</p>
+          <strong>🔐 24×7 Automated License Delivery &amp; OTP Customer Portal</strong>
+          <p>Pay securely via Razorpay (UPI / Card / NetBanking) → Receive your License Key instantly via Email → Log in anytime with Email OTP to copy your key, check active PC, or <strong>Shift PC in 1 click</strong>!</p>
         </div>
-        <a href="get-license.html" class="btn btn-blue btn-sm">🔑 Retrieve My License Key</a>
+        <a href="get-license.html" class="btn btn-blue btn-sm">🔐 Customer Login / Manage PC</a>
       </div>
     </div>
   </section>
@@ -981,11 +1225,21 @@
 
         <div class="faq-item">
           <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
-            <span>Do I need Python or any extra software installed to run VeltraLabs?</span>
+            <span>Do I need any extra software or runtime installed to run VeltraLabs?</span>
             <span class="faq-plus">+</span>
           </button>
           <div class="faq-a">
-            No. Our Windows Setup installer (~45 MB) is a standalone compiled binary. Just double-click <code>VeltraLabs_Automation_Suite_Setup.exe</code>, finish the 30-second install, and launch directly from your Desktop icon.
+            No. VeltraLabs comes as a single standalone Windows installer. Just double-click <code>VeltraLabs_Automation_Suite_Setup.exe</code>, finish the quick 30-second setup, and launch directly from your Desktop icon.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+            <span>Can I shift my License Key if I change my laptop or format my PC?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-a">
+            Yes! VeltraLabs includes <strong>Tally-Style PC Shift</strong>. Either enter your License Key directly on the new PC and confirm shift, or log into our <a href="get-license.html" style="color:#2563EB;font-weight:700;">OTP Customer Portal</a> to release your old PC remotely in 1 click. (1 active PC at a time.)
           </div>
         </div>
 
@@ -1025,8 +1279,9 @@
             <li><a href="https://github.com/sanju26588/veltralabs-web/releases/latest/download/VeltraLabs_Automation_Suite_Setup.exe">⬇️ Download Windows Installer</a></li>
             <li><a href="#gst-audit">Complete GST Audit Suite</a></li>
             <li><a href="#bank-import">Tally Import Light &amp; Bank Sync</a></li>
+            <li><a href="#xml-suite">Excel to Tally XML Suite</a></li>
             <li><a href="#safety-undo">Safety &amp; 1-Click Undo</a></li>
-            <li><a href="get-license.html">🔑 License Key Lookup Portal</a></li>
+            <li><a href="get-license.html">🔐 Customer Login &amp; PC Manager</a></li>
           </ul>
         </div>
 
