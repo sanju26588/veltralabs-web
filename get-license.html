@@ -3,71 +3,577 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Get Your License Key - VeltraLabs</title>
+  <title>Customer License &amp; PC Manager Portal — VeltraLabs</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 16px; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 32px; max-width: 480px; width: 100%; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
-    h1 { margin: 0 0 8px; font-size: 24px; color: #38bdf8; }
-    p { color: #94a3b8; font-size: 14px; line-height: 1.5; margin-bottom: 20px; }
-    input { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 15px; margin-bottom: 14px; }
-    button { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
-    button:hover { background: #1d4ed8; }
-    .result { margin-top: 20px; display: none; }
-    .key-box { background: #0f172a; border: 1px dashed #38bdf8; border-radius: 10px; padding: 14px; margin-bottom: 12px; }
-    .key-text { font-family: monospace; font-size: 20px; font-weight: bold; color: #4ade80; letter-spacing: 1px; display: block; margin: 6px 0; }
-    .copy-btn { background: #334155; font-size: 13px; padding: 6px 12px; width: auto; margin-top: 6px; }
-    .error { color: #f87171; background: rgba(248,113,113,0.1); padding: 10px; border-radius: 8px; font-size: 14px; }
-    .back { display: block; text-align: center; margin-top: 18px; color: #94a3b8; text-decoration: none; font-size: 13px; }
+    :root {
+      --bg: #0b162c;
+      --card: #13223f;
+      --card-inner: #0c1830;
+      --border: #263b63;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #172d59, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .shell {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+    .topbar {
+      background: #0a1428;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #fff;
+      text-decoration: none;
+    }
+    .brand span.bolt { color: #fbbf24; }
+    .pill-sec {
+      font-size: 11px;
+      font-weight: 700;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .content { padding: 26px 24px 22px; }
+    h1 { margin: 0 0 8px; font-size: 22px; color: #38bdf8; }
+    .sub { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 0 0 20px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.4px; }
+    input[type="text"], input[type="email"] {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1px solid #334e7c;
+      background: var(--card-inner);
+      color: #fff;
+      font-size: 15px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    input:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18); }
+    .otp-input {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 24px !important;
+      letter-spacing: 10px;
+      text-align: center;
+      font-weight: 800;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { width: 100%; background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-emerald { background: #059669; color: #fff; }
+    .btn-emerald:hover:not(:disabled) { background: #047857; }
+    .btn-amber { background: #d97706; color: #fff; }
+    .btn-amber:hover:not(:disabled) { background: #b45309; }
+    .btn-ghost { background: #1e3156; color: #e2e8f0; border: 1px solid #334e7c; }
+    .btn-ghost:hover:not(:disabled) { background: #263d69; }
+    .btn-sm { padding: 8px 13px; font-size: 13px; border-radius: 8px; }
+    .msg {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      display: none;
+    }
+    .msg.err { display: block; color: #fecaca; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); }
+    .msg.ok  { display: block; color: #bbf7d0; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); }
+    .msg.info { display: block; color: #bae6fd; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .row-actions { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-top: 12px; flex-wrap: wrap; }
+    .user-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+    .lic-card {
+      background: var(--card-inner);
+      border: 1px solid #2b4574;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .lic-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .prod-title { font-size: 16px; font-weight: 800; color: #fff; }
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .badge-active { background: rgba(16, 185, 129, 0.18); color: #4ade80; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge-expired { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .key-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #081224;
+      border: 1px dashed #38bdf8;
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin: 10px 0 12px;
+    }
+    .key-val { font-family: ui-monospace, Consolas, monospace; font-size: 20px; font-weight: 800; color: #4ade80; letter-spacing: 1.5px; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+    .meta-item { background: rgba(255,255,255,0.03); padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); }
+    .meta-item b { display: block; font-size: 10.5px; color: var(--muted); text-transform: uppercase; margin-bottom: 2px; }
+    .pc-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+    .pc-bound { background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); color: #fde68a; }
+    .pc-free  { background: rgba(16, 185, 129, 0.10); border: 1px solid rgba(16, 185, 129, 0.30); color: #86efac; }
+    .dl-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(37,99,235,0.22), rgba(16,185,129,0.16));
+      border: 1px solid #335289;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .footer-nav {
+      padding: 14px 24px;
+      background: #0a1428;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .footer-nav a { color: #94a3b8; text-decoration: none; }
+    .footer-nav a:hover { color: #38bdf8; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>VeltraLabs License Portal</h1>
-    <p>पेमेंट के बाद अपनी License Key तुरंत प्राप्त करने के लिए नीचे अपना <b>Registered Email</b> या <b>Razorpay Payment ID</b> (जैसे <code>pay_...</code>) डालें।</p>
-    <input type="text" id="queryInput" placeholder="Enter Email or Payment ID..." />
-    <button onclick="fetchLicense()" id="searchBtn">Find License Key</button>
-    <div id="result" class="result"></div>
-    <a href="/" class="back">← Back to VeltraLabs Home</a>
+  <div class="shell">
+    <div class="topbar">
+      <a href="/" class="brand"><span class="bolt">⚡</span> VELTRALABS</a>
+      <span class="pill-sec">🔐 OTP Protected Customer Portal</span>
+    </div>
+
+    <div class="content">
+      <!-- STEP 1: EMAIL / PAYMENT ID -->
+      <div id="stepEmail">
+        <h1>Customer License &amp; PC Manager</h1>
+        <p class="sub">
+          अपनी <b>License Key</b> देखने, <b>Active PC</b> चेक करने या दूसरे PC पर <b>License Shift / Release</b> करने के लिए अपना <b>Registered Email</b> या <b>Razorpay Payment ID</b> (<code>pay_...</code>) डालें। हम आपके ईमेल पर 6-अंकों का OTP भेजेंगे।
+        </p>
+        <label for="queryInput">Registered Email या Payment ID</label>
+        <input type="text" id="queryInput" placeholder="example@gmail.com  या  pay_U7Sq0x..." autocomplete="email" />
+        <button class="btn btn-primary" id="btnSendOtp" onclick="sendOtp()">📩 Send Verification OTP</button>
+        <div id="msgStep1" class="msg"></div>
+      </div>
+
+      <!-- STEP 2: OTP VERIFICATION -->
+      <div id="stepOtp" class="hidden">
+        <h1>Verify Your Email OTP</h1>
+        <p class="sub" id="otpSentNote">हमने आपके रजिस्टर्ड ईमेल पर 6-अंकों का OTP भेजा है। कृपया नीचे कोड दर्ज करें:</p>
+        <label for="otpInput">6-Digit OTP Code</label>
+        <input type="text" id="otpInput" class="otp-input" maxlength="6" inputmode="numeric" placeholder="000000" />
+        <button class="btn btn-primary" id="btnVerifyOtp" onclick="verifyOtp()">✅ Verify OTP &amp; Open My Licenses</button>
+        <div class="row-actions">
+          <button class="btn btn-ghost btn-sm" onclick="backToEmail()">← Change Email</button>
+          <button class="btn btn-ghost btn-sm" id="btnResend" onclick="sendOtp(true)">🔄 Resend OTP</button>
+        </div>
+        <div id="msgStep2" class="msg"></div>
+      </div>
+
+      <!-- STEP 3: AUTHENTICATED CUSTOMER DASHBOARD -->
+      <div id="stepPortal" class="hidden">
+        <div class="user-bar">
+          <div>
+            <div style="font-size:11px;color:#94a3b8;font-weight:700;">VERIFIED ACCOUNT</div>
+            <div id="loggedEmail" style="font-size:15px;font-weight:700;color:#38bdf8;"></div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-ghost btn-sm" onclick="refreshPortal()">🔄 Refresh</button>
+            <button class="btn btn-ghost btn-sm" onclick="logoutPortal()">🚪 Logout</button>
+          </div>
+        </div>
+
+        <div id="msgPortal" class="msg" style="margin-top:0;margin-bottom:14px;"></div>
+        <div id="licensesList"></div>
+
+        <div class="dl-box">
+          <div>
+            <div style="font-weight:800;font-size:14px;color:#fff;">⬇️ VeltraLabs Automation Suite v2.1</div>
+            <div style="font-size:12px;color:#cbd5e1;">Official GST Portal Importer + Tally-Style PC Shift के साथ लेटेस्ट सेटअप।</div>
+          </div>
+          <a href="downloads/VeltraLabs_Automation_Suite_Setup.exe" class="btn btn-emerald btn-sm" style="text-decoration:none;">Download Setup (.exe)</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-nav">
+      <a href="/">← Back to VeltraLabs Home</a>
+      <span style="color:#64748b;">Support: veltralabs.in@gmail.com</span>
+    </div>
   </div>
 
   <script>
-    async function fetchLicense() {
-      const q = document.getElementById("queryInput").value.trim();
-      const resDiv = document.getElementById("result");
-      const btn = document.getElementById("searchBtn");
-      if (!q) return;
+    const API_BASE = "https://veltralabs-api.sanju26588.workers.dev";
+    const STORAGE_KEY = "vl_customer_portal_session_v21";
+    let currentQuery = "";
+    let portalToken = "";
+    let resendTimer = null;
 
+    function showMsg(elId, type, text) {
+      const el = document.getElementById(elId);
+      if (!text) { el.className = "msg"; el.textContent = ""; return; }
+      el.className = "msg " + type;
+      el.textContent = text;
+    }
+
+    function setView(viewId) {
+      ["stepEmail", "stepOtp", "stepPortal"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+    }
+
+    function startResendCooldown(sec = 30) {
+      const btn = document.getElementById("btnResend");
+      if (resendTimer) clearInterval(resendTimer);
+      let left = sec;
       btn.disabled = true;
-      btn.textContent = "Checking...";
-      resDiv.style.display = "block";
-      resDiv.innerHTML = "";
+      btn.textContent = `⏳ Resend (${left}s)`;
+      resendTimer = setInterval(() => {
+        left--;
+        if (left <= 0) {
+          clearInterval(resendTimer);
+          btn.disabled = false;
+          btn.textContent = "🔄 Resend OTP";
+        } else {
+          btn.textContent = `⏳ Resend (${left}s)`;
+        }
+      }, 1000);
+    }
+
+    async function sendOtp(isResend = false) {
+      const q = isResend ? currentQuery : document.getElementById("queryInput").value.trim();
+      const msgTarget = isResend ? "msgStep2" : "msgStep1";
+      showMsg(msgTarget, "", "");
+      if (!q || q.length < 5) {
+        showMsg(msgTarget, "err", "कृपया सही Registered Email या Razorpay Payment ID डालें।");
+        return;
+      }
+      currentQuery = q;
+      const btn = document.getElementById(isResend ? "btnResend" : "btnSendOtp");
+      btn.disabled = true;
+      if (!isResend) btn.textContent = "⏳ Sending OTP...";
 
       try {
-        const res = await fetch("https://veltralabs-api.sanju26588.workers.dev/lookup", {
+        const res = await fetch(`${API_BASE}/portal/send-otp`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ query: q })
         });
         const data = await res.json();
-
-        if (data.found && data.licenses.length > 0) {
-          resDiv.innerHTML = data.licenses.map(lic => `
-            <div class="key-box">
-              <div style="font-size:12px;color:#94a3b8;">${lic.product_name} • Valid till ${lic.expires_at.slice(0,10)}</div>
-              <span class="key-text">${lic.license_key}</span>
-              <button class="copy-btn" onclick="navigator.clipboard.writeText('${lic.license_key}');this.textContent='Copied!'">Copy Key</button>
-            </div>
-          `).join("");
+        if (data.sent) {
+          document.getElementById("otpSentNote").innerHTML =
+            `6-अंकों का OTP आपके रजिस्टर्ड ईमेल <b>${data.masked_email}</b> पर भेज दिया गया है (10 मिनट तक वैध)। यदि Inbox में न दिखे तो Spam/Promotions फोल्डर भी जाँचें।`;
+          setView("stepOtp");
+          document.getElementById("otpInput").value = "";
+          document.getElementById("otpInput").focus();
+          startResendCooldown(30);
+          if (isResend) showMsg("msgStep2", "ok", "✅ नया OTP भेज दिया गया है!");
         } else {
-          resDiv.innerHTML = `<div class="error">${data.message || "License not found."}</div>`;
+          showMsg(msgTarget, "err", data.message || "OTP भेजने में समस्या आई।");
         }
       } catch (e) {
-        resDiv.innerHTML = `<div class="error">Network error. Please try again.</div>`;
+        showMsg(msgTarget, "err", "Network error. कृपया इंटरनेट कनेक्शन जाँचें।");
       } finally {
-        btn.disabled = false;
-        btn.textContent = "Find License Key";
+        if (!isResend) {
+          btn.disabled = false;
+          btn.textContent = "📩 Send Verification OTP";
+        }
       }
     }
+
+    async function verifyOtp() {
+      const otp = document.getElementById("otpInput").value.replace(/\D/g, "").trim();
+      showMsg("msgStep2", "", "");
+      if (otp.length !== 6) {
+        showMsg("msgStep2", "err", "कृपया 6-अंकों का OTP दर्ज करें।");
+        return;
+      }
+      const btn = document.getElementById("btnVerifyOtp");
+      btn.disabled = true;
+      btn.textContent = "⏳ Verifying...";
+
+      try {
+        const res = await fetch(`${API_BASE}/portal/verify-otp`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query: currentQuery, otp })
+        });
+        const data = await res.json();
+        if (data.verified && data.portal_token) {
+          portalToken = data.portal_token;
+          sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ token: portalToken, email: data.email }));
+          renderDashboard(data.email, data.licenses || []);
+        } else {
+          showMsg("msgStep2", "err", data.message || "OTP वेरिफाई नहीं हो सका।");
+        }
+      } catch (e) {
+        showMsg("msgStep2", "err", "Network error. कृपया पुनः प्रयास करें।");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✅ Verify OTP & Open My Licenses";
+      }
+    }
+
+    function fmtDate(iso) {
+      if (!iso) return "-";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso).slice(0, 10);
+      return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    function fmtDateTime(iso) {
+      if (!iso) return "-";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return "-";
+      return d.toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+    }
+
+    function copyKey(key, btnEl) {
+      navigator.clipboard.writeText(key).then(() => {
+        const prev = btnEl.textContent;
+        btnEl.textContent = "✔ Copied!";
+        setTimeout(() => { btnEl.textContent = prev; }, 1600);
+      });
+    }
+
+    function renderDashboard(email, licenses) {
+      setView("stepPortal");
+      document.getElementById("loggedEmail").textContent = email;
+      const list = document.getElementById("licensesList");
+
+      if (!licenses || licenses.length === 0) {
+        list.innerHTML = `<div class="msg info">इस ईमेल पर अभी कोई सक्रिय लाइसेंस नहीं मिला।</div>`;
+        return;
+      }
+
+      list.innerHTML = licenses.map((lic) => {
+        const isExpired = new Date(lic.expires_at) < new Date() || lic.status !== "active";
+        const badgeCls = isExpired ? "badge-expired" : "badge-active";
+        const badgeTxt = isExpired ? (lic.status !== "active" ? lic.status : "Expired") : "Active";
+        const daysLeft = Math.max(0, Math.ceil((new Date(lic.expires_at) - new Date()) / (1000 * 60 * 60 * 24)));
+
+        const pcHtml = lic.is_bound
+          ? `
+            <div class="pc-box pc-bound">
+              <div>
+                <b>🖥️ Active PC: ${escapeHtml(lic.last_machine_name || "Windows PC")}</b>
+                <div style="font-size:11.5px;opacity:0.9;">ID: ${escapeHtml(lic.machine_id_short)} • Last seen: ${fmtDateTime(lic.last_seen_at)}</div>
+              </div>
+              <button class="btn btn-amber btn-sm" onclick="releasePc('${escapeHtml(lic.license_key)}', '${escapeHtml(lic.last_machine_name || "Old PC")}', this)">
+                🔄 Release / Shift PC
+              </button>
+            </div>
+          `
+          : `
+            <div class="pc-box pc-free">
+              <div>
+                <b>🟢 Ready to Activate on Any PC</b>
+                <div style="font-size:11.5px;opacity:0.9;">डेस्कटॉप ऐप में '🔑 Activate Key' दबाकर ऊपर की Key पेस्ट करें।</div>
+              </div>
+            </div>
+          `;
+
+        return `
+          <div class="lic-card">
+            <div class="lic-head">
+              <div class="prod-title">${escapeHtml(lic.display_name || lic.product_name)}</div>
+              <span class="badge ${badgeCls}">${badgeTxt}</span>
+            </div>
+            <div class="key-strip">
+              <span class="key-val">${escapeHtml(lic.license_key)}</span>
+              <button class="btn btn-ghost btn-sm" onclick="copyKey('${escapeHtml(lic.license_key)}', this)">📋 Copy Key</button>
+            </div>
+            <div class="meta-grid">
+              <div class="meta-item"><b>Valid Until</b>${fmtDate(lic.expires_at)} (${daysLeft} days left)</div>
+              <div class="meta-item"><b>Payment ID</b>${escapeHtml(lic.payment_id || "-")}</div>
+              <div class="meta-item"><b>PC Shifts Used</b>${Number(lic.shift_count || 0)} times</div>
+            </div>
+            ${pcHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    async function releasePc(licenseKey, pcName, btnEl) {
+      const ok = confirm(
+        `क्या आप वाकई '${pcName}' से यह लाइसेंस (${licenseKey}) Release / Surrender करना चाहते हैं?\n\n` +
+        `• पुराना PC 45 सेकंड के अंदर अपने-आप Disconnect हो जाएगा।\n` +
+        `• इसके बाद आप तुरंत किसी भी नए PC पर इस Key को Activate कर सकेंगे।`
+      );
+      if (!ok) return;
+
+      btnEl.disabled = true;
+      btnEl.textContent = "⏳ Releasing...";
+      showMsg("msgPortal", "", "");
+
+      try {
+        const res = await fetch(`${API_BASE}/portal/release-pc`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ portal_token: portalToken, license_key: licenseKey })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showMsg("msgPortal", "ok", data.message);
+          renderDashboard(document.getElementById("loggedEmail").textContent, data.licenses || []);
+        } else {
+          showMsg("msgPortal", "err", data.message || "PC Release नहीं हो सका।");
+          btnEl.disabled = false;
+          btnEl.textContent = "🔄 Release / Shift PC";
+        }
+      } catch (e) {
+        showMsg("msgPortal", "err", "Network error. कृपया पुनः प्रयास करें।");
+        btnEl.disabled = false;
+        btnEl.textContent = "🔄 Release / Shift PC";
+      }
+    }
+
+    async function refreshPortal() {
+      if (!portalToken) return;
+      showMsg("msgPortal", "info", "⏳ लाइसेंस स्थिति रिफ्रेश हो रही है...");
+      try {
+        const res = await fetch(`${API_BASE}/portal/licenses`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ portal_token: portalToken })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          showMsg("msgPortal", "", "");
+          renderDashboard(data.email, data.licenses || []);
+        } else {
+          logoutPortal();
+          showMsg("msgStep1", "err", data.message || "Session expired. Please login again.");
+        }
+      } catch (e) {
+        showMsg("msgPortal", "err", "Network error while refreshing.");
+      }
+    }
+
+    function backToEmail() {
+      showMsg("msgStep2", "", "");
+      setView("stepEmail");
+    }
+
+    function logoutPortal() {
+      portalToken = "";
+      sessionStorage.removeItem(STORAGE_KEY);
+      showMsg("msgPortal", "", "");
+      setView("stepEmail");
+    }
+
+    document.getElementById("queryInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") sendOtp(false);
+    });
+    document.getElementById("otpInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") verifyOtp();
+    });
+
+    // Restore active browser-tab session automatically if present
+    (function restoreSession() {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null");
+        if (saved && saved.token) {
+          portalToken = saved.token;
+          refreshPortal();
+        }
+      } catch {}
+    })();
   </script>
 </body>
 </html>
