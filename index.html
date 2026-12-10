@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <!-- Google Tag Manager / Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MTHFDZ8V"></script>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=TfLQgEyOLtbAD1WOPUGCsvBWI1Er0twrZ-x8cmlELEQhewzoYAjszx9BQczfPQmD2bp1XjuoCiqHBwfbsLncev6ekCORQSZVwDSbU3M-gcjuNAaE4xOo0uguBvSiR7AN0RbHYwNIDv5N8OhK__5DKeMdXeitgCrIU4xRPmGnTXG2bvwFV6Gi4VLanbFvjSk2uV35jKospZ5tN2OAmvxm0qyZiaTiR6z6Zonye0fvbLvNaZO08cZif5U-ER7TiNPOyNaYkaLJ-LtNErLgX1sdmg1oEKN1MH6KtsybyqkgkcNkVsUcGneROVlVJaLi3bAm" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBNU0yTmtNamc0WW1SbFlXSXhZakkxTURBd05qWXlORFpsTUdNeE9XUmpPREF6TnpBMFlqSTNZMkV3Tm1Wak9EQVNDeElIRVB1WXotbXVGaGdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MTHFDZ8V"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -750,7 +750,7 @@
   <header class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="eyebrow">⚡ New v2.1 Release • Built for Indian CAs, Accountants &amp; Businesses</div>
+        <div class="eyebrow">⚡ New <span data-vl-version>v2.1</span> Release • Built for Indian CAs, Accountants &amp; Businesses</div>
         <h1>Direct Push to TallyPrime — <span>Zero XML Hassle, 100% Matched GST &amp; Bank Books</span></h1>
         <p class="hero-lead">
           Turn multi-day Tally entry and GST reconciliation work into 1-click automation.
@@ -786,7 +786,7 @@
         <div class="mock-topbar">
           <div class="mock-brand">
             <img src="assets/veltra_logo.png" alt="VeltraLabs" />
-            <span>VELTRALABS SUITE v2.1</span>
+            <span>VELTRALABS SUITE <span data-vl-version>v2.1</span></span>
           </div>
           <span class="mock-status">● TallyPrime Live</span>
         </div>
@@ -1280,7 +1280,7 @@
     <div class="container">
       <div class="sec-head">
         <span class="sec-tag">Real Software Interface • All 3 Products</span>
-        <h2>Explore the New VeltraLabs v2.1 Workspace</h2>
+        <h2>Explore the New VeltraLabs <span data-vl-version>v2.1</span> Workspace</h2>
         <p>See real screens across <strong>Complete GST Audit Suite (₹999)</strong>, <strong>Tally Import Light (₹499)</strong>, and <strong>Excel to Tally XML Suite (₹399)</strong>. Click any screenshot to zoom in.</p>
       </div>
 
@@ -1692,6 +1692,50 @@
     document.addEventListener("keydown", function(e) {
       if (e.key === "Escape") document.getElementById("lightbox").classList.remove("open");
     });
+
+    // =========================================================================
+    // AUTO-SYNC LATEST RELEASE VERSION FROM GITHUB RELEASES (e.g. v2.1.4)
+    // =========================================================================
+    (async function syncVeltraIndexVersion() {
+      const CACHE_KEY = "vl_latest_gh_release_v1";
+      const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes cache to avoid GitHub API rate limits
+      const REPO_API = "https://api.github.com/repos/sanju26588/veltralabs-web/releases/latest";
+
+      function applyVersion(rawTag) {
+        if (!rawTag) return;
+        const cleanTag = /^v/i.test(rawTag.trim())
+          ? ("v" + rawTag.trim().slice(1))
+          : ("v" + rawTag.trim());
+        document.querySelectorAll("[data-vl-version]").forEach((el) => {
+          el.textContent = cleanTag;
+        });
+      }
+
+      // Apply cached version immediately (zero flicker)
+      try {
+        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+        if (cached && cached.tag) {
+          applyVersion(cached.tag);
+          if (Date.now() - Number(cached.ts || 0) < CACHE_TTL_MS) return;
+        }
+      } catch (_) {}
+
+      // Fetch latest published GitHub Release tag
+      try {
+        const res = await fetch(REPO_API, {
+          headers: { "Accept": "application/vnd.github+json" },
+          cache: "no-store"
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        const rawTag = String(data && data.tag_name ? data.tag_name : "").trim();
+        if (!rawTag) return;
+        applyVersion(rawTag);
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ tag: rawTag, ts: Date.now() }));
+        } catch (_) {}
+      } catch (_) {}
+    })();
   </script>
 </body>
 </html>
