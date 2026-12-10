@@ -279,7 +279,7 @@
 
         <div class="dl-box">
           <div>
-            <div style="font-weight:800;font-size:14px;color:#fff;">⬇️ VeltraLabs Automation Suite v2.1</div>
+            <div id="portalVerLabel" style="font-weight:800;font-size:14px;color:#fff;">⬇️ VeltraLabs Automation Suite <span data-vl-version>v2.1</span></div>
             <div style="font-size:12px;color:#cbd5e1;">Official GST Portal Importer + Tally-Style PC Shift के साथ लेटेस्ट सेटअप।</div>
           </div>
           <a href="https://github.com/sanju26588/veltralabs-web/releases/latest/download/VeltraLabs_Automation_Suite_Setup.exe" class="btn btn-emerald btn-sm" style="text-decoration:none;">Download Setup (.exe)</a>
@@ -322,7 +322,6 @@
       const state = (params.get("state") || "").trim();
       const cb = (params.get("cb") || "").trim();
 
-      // Security check: only allow local 127.0.0.1 / localhost callback URLs
       if (!cb || !/^http:\/\/(127\.0\.0\.1|localhost):\d+\/callback$/i.test(cb)) {
         return;
       }
@@ -655,7 +654,6 @@
         });
       }
 
-      // Restore active browser-tab session automatically if present
       (function restoreSession() {
         try {
           const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null");
@@ -666,6 +664,48 @@
         } catch {}
       })();
     }
+  </script>
+
+  <script>
+    // =========================================================================
+    // AUTO-SYNC LATEST RELEASE VERSION FROM GITHUB RELEASES (e.g. v2.1.4)
+    // =========================================================================
+    (async function syncVeltraLatestVersion() {
+      const CACHE_KEY = "vl_latest_gh_release_v1";
+      const CACHE_TTL_MS = 5 * 60 * 1000;
+      const REPO_API = "https://api.github.com/repos/sanju26588/veltralabs-web/releases/latest";
+
+      function applyVersion(tag) {
+        if (!tag) return;
+        const cleanTag = /^v/i.test(tag.trim()) ? ("v" + tag.trim().slice(1)) : ("v" + tag.trim());
+        document.querySelectorAll("[data-vl-version]").forEach((el) => {
+          el.textContent = cleanTag;
+        });
+      }
+
+      try {
+        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+        if (cached && cached.tag && (Date.now() - Number(cached.ts || 0) < CACHE_TTL_MS)) {
+          applyVersion(cached.tag);
+          return;
+        }
+      } catch (_) {}
+
+      try {
+        const res = await fetch(REPO_API, {
+          headers: { "Accept": "application/vnd.github+json" },
+          cache: "no-store"
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        const rawTag = String(data && data.tag_name ? data.tag_name : "").trim();
+        if (!rawTag) return;
+        applyVersion(rawTag);
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ tag: rawTag, ts: Date.now() }));
+        } catch (_) {}
+      } catch (_) {}
+    })();
   </script>
 </body>
 </html>
