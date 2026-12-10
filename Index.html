@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager / Google Analytics 4 -->
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=WwijDL9Out1nEnP9EdHgI7O_PhTGQwVhH9nFJBjxfT6fHXsunMh4b_ZKUMjAmJrOFOpKdcOm2db5N7hpTcRD4kDeN8V_trKy7jMfTfZLl20YjNhYuXnru49L4y3IEZNyKgnp6oZz6LaCMCJaCeEuiuoruUdHy6x9hOZvSztmlW_zN7Jm1_VJKAJnn4IT0VcDDfO2QUYstAgV0mXTaq-2Pej2gaEfwA70Nyn29LQNLdw2Z81mGlMrkETVDyvHFTLw8HDB8pGDkEy7AOIHj-HzlXBIwuxzZxcmlwFXGAkamqUiT-rwsw5oRWwvSPAVVM9v4knH7WcPQ5b5C64J2-d4pQ" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBMk5tVTJPVEEzTWpFeFpEZGhNMlV4TURBd05qWXlNMlpsTkRreU56Y3dOekE0WlRFNE1qY3pNbVF3T0RJME56SVNDeElIRVB1WXotbXVGaGdCJmZpbGVuYW1lPXdlYnNpdGVfdjJfM19ndG0vaW5kZXguaHRtbCZvcGk9MTAzMTM1MDUw"/><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MTHFDZ8V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeltraLabs Automation Suite — Direct Push to TallyPrime, 1-Click GST Audit &amp; Auto Bank Recon</title>
+  <meta name="description" content="Direct HTTP Push to TallyPrime without XML hassle. 1-Click Full-Year GST Sales/Purchase/CN/DN Reconciliation &amp; Missing Entry Push, Smart Auto-Balance Bank Statement Import (Excel + Free PDF), and 3-Layer Tally Safety with 1-Click Undo." />
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon" />
+  <style>
+    :root {
+      --navy-950: #071224;
+      --navy-900: #0B1B34;
+      --navy-800: #0F294A;
+      --navy-700: #173A67;
+      --blue-600: #2563EB;
+      --cyan-500: #0EA5E9;
+      --cyan-400: #38BDF8;
+      --emerald-600: #059669;
+      --emerald-500: #10B981;
+      --purple-600: #7C3AED;
+      --amber-500: #F59E0B;
+      --amber-100: #FEF3C7;
+      --rose-600: #DC2626;
+      --slate-900: #0F172A;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-400: #94A3B8;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --slate-50: #F8FAFC;
+      --white: #FFFFFF;
+      --radius: 14px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.10);
+      --shadow-lg: 0 20px 50px rgba(7, 18, 36, 0.20);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(11, 27, 52, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 11px; color: var(--white);
+    }
+    .brand img {
+      width: 42px; height: 42px; border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
+    }
+    .brand-title { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.4px; line-height: 1.1; }
+    .brand-sub { font-size: 0.72rem; color: var(--cyan-400); font-weight: 600; letter-spacing: 0.3px; }
+    .nav-links {
+      display: flex; align-items: center; gap: 20px; list-style: none;
+    }
+    .nav-links a {
+      color: #CBD5E1; font-size: 0.9rem; font-weight: 600; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--cyan-400); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-weight: 700; border-radius: 10px; cursor: pointer;
+      transition: transform .15s, box-shadow .2s, background .2s;
+      border: none; font-size: 0.94rem; padding: 11px 20px; white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #059669, #10B981);
+      color: var(--white); box-shadow: 0 8px 22px rgba(5, 150, 105, 0.34);
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #047857, #059669); }
+    .btn-blue {
+      background: linear-gradient(135deg, #2563EB, #0EA5E9);
+      color: var(--white); box-shadow: 0 8px 22px rgba(37, 99, 235, 0.32);
+    }
+    .btn-purple {
+      background: linear-gradient(135deg, #7C3AED, #6D28D9);
+      color: var(--white); box-shadow: 0 8px 22px rgba(124, 58, 237, 0.32);
+    }
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white); border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.16); }
+    .btn-sm { padding: 8px 14px; font-size: 0.84rem; border-radius: 8px; }
+    .btn-lg { padding: 14px 26px; font-size: 1.02rem; }
+    .menu-toggle {
+      display: none; background: transparent; border: 1px solid rgba(255,255,255,0.25);
+      color: var(--white); border-radius: 8px; padding: 6px 11px; font-size: 1.2rem; cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      background: radial-gradient(circle at 80% 15%, rgba(14, 165, 233, 0.22), transparent 45%),
+                  radial-gradient(circle at 12% 85%, rgba(16, 185, 129, 0.16), transparent 45%),
+                  linear-gradient(160deg, var(--navy-950) 0%, var(--navy-800) 65%, #102A4C 100%);
+      color: var(--white);
+      padding: 64px 0 72px;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 40px; align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #7DD3FC; font-size: 0.82rem; font-weight: 700;
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 3.6vw, 3.05rem); line-height: 1.16; font-weight: 800;
+      margin-bottom: 16px; letter-spacing: -0.02em;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #38BDF8, #34D399);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-lead {
+      color: #CBD5E1; font-size: 1.05rem; margin-bottom: 24px; max-width: 600px;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+    .smartscreen-tip {
+      font-size: 0.8rem; color: #FDE68A; background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 8px;
+      padding: 7px 12px; display: inline-block; margin-bottom: 22px;
+    }
+    .trust-strip {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    }
+    .trust-pill {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px; padding: 9px 12px; font-size: 0.84rem; font-weight: 600; color: #E2E8F0;
+    }
+
+    /* HERO MOCKUP CARD (3-CARD NEW INTERFACE) */
+    .hero-card {
+      background: #F1F5F9; color: var(--slate-900);
+      border-radius: 16px; padding: 14px;
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .mock-topbar {
+      background: var(--navy-800); color: var(--white); border-radius: 10px;
+      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .mock-brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 0.95rem; }
+    .mock-brand img { width: 28px; height: 28px; border-radius: 6px; }
+    .mock-status {
+      font-size: 0.72rem; font-weight: 700; color: #4ADE80;
+      background: rgba(74, 222, 128, 0.14); border: 1px solid rgba(74, 222, 128, 0.4);
+      padding: 3px 9px; border-radius: 999px;
+    }
+    .mock-3grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 10px; }
+    .mock-suite-big {
+      background: linear-gradient(155deg, #065F46, #0F766E); color: var(--white);
+      border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .mock-suite-stack { display: flex; flex-direction: column; gap: 10px; }
+    .mock-suite-sm {
+      background: var(--white); border: 1px solid #CBD5E1; border-radius: 12px; padding: 12px;
+    }
+    .mock-suite-sm.blue { border-top: 4px solid #2563EB; }
+    .mock-suite-sm.amber { border-top: 4px solid #D97706; }
+    .mock-badge {
+      display: inline-block; font-size: 0.67rem; font-weight: 800;
+      padding: 2px 7px; border-radius: 5px; margin-bottom: 6px; text-transform: uppercase;
+    }
+    .mock-suite-big h4 { font-size: 0.96rem; margin-bottom: 5px; }
+    .mock-suite-big ul { list-style: none; font-size: 0.74rem; color: #D1FAE5; margin: 6px 0 10px; }
+    .mock-suite-big li { margin-bottom: 3px; }
+    .mock-suite-sm h4 { font-size: 0.86rem; color: var(--slate-900); margin-bottom: 3px; }
+    .mock-suite-sm p { font-size: 0.73rem; color: var(--slate-600); line-height: 1.4; }
+    .mock-price { font-weight: 800; font-size: 0.9rem; margin-top: 6px; }
+    .mock-footer-bar {
+      margin-top: 10px; background: #FFF7ED; border: 1px solid #FDBA74;
+      border-radius: 8px; padding: 7px 10px; font-size: 0.74rem; font-weight: 700; color: #9A3412;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+
+    /* SECTIONS */
+    section { padding: 74px 0; }
+    .sec-alt { background: var(--slate-50); border-top: 1px solid var(--slate-200); border-bottom: 1px solid var(--slate-200); }
+    .sec-dark {
+      background: linear-gradient(160deg, var(--navy-950), var(--navy-800));
+      color: var(--white);
+    }
+    .sec-head { text-align: center; max-width: 780px; margin: 0 auto 46px; }
+    .sec-tag {
+      display: inline-block; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.6px;
+      text-transform: uppercase; padding: 5px 12px; border-radius: 999px; margin-bottom: 10px;
+      background: #DBEAFE; color: #1D4ED8;
+    }
+    .sec-tag.green { background: #D1FAE5; color: #065F46; }
+    .sec-tag.purple { background: #EDE9FE; color: #6D28D9; }
+    .sec-tag.amber { background: #FEF3C7; color: #B45309; }
+    .sec-head h2 { font-size: clamp(1.65rem, 2.8vw, 2.35rem); font-weight: 800; line-height: 1.22; margin-bottom: 12px; }
+    .sec-head p { color: var(--slate-600); font-size: 1.02rem; }
+    .sec-dark .sec-head p { color: #CBD5E1; }
+
+    /* COMPARISON TABLE */
+    .comp-wrap {
+      background: var(--white); border-radius: 16px; border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-md); overflow: hidden;
+    }
+    .comp-table { width: 100%; border-collapse: collapse; }
+    .comp-table th, .comp-table td {
+      padding: 15px 18px; text-align: left; border-bottom: 1px solid var(--slate-200); font-size: 0.94rem;
+    }
+    .comp-table thead th:first-child { background: var(--slate-100); color: var(--slate-700); width: 22%; }
+    .comp-table thead th:nth-child(2) { background: #FEF2F2; color: #991B1B; width: 37%; }
+    .comp-table thead th:nth-child(3) { background: #ECFDF5; color: #065F46; width: 41%; }
+    .comp-table tbody td:first-child { font-weight: 700; color: var(--slate-900); }
+    .comp-table tbody td:nth-child(2) { color: #7F1D1D; background: #FFFBFB; }
+    .comp-table tbody td:nth-child(3) { color: #064E3B; background: #F4FDF9; font-weight: 600; }
+
+    /* FEATURE GRID */
+    .feat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .feat-card {
+      background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius);
+      padding: 24px; box-shadow: var(--shadow-sm);
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .feat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: #93C5FD; }
+    .feat-ico {
+      width: 48px; height: 48px; border-radius: 12px; display: inline-flex;
+      align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 14px;
+    }
+    .ico-blue { background: #DBEAFE; color: #1D4ED8; }
+    .ico-green { background: #D1FAE5; color: #047857; }
+    .ico-purple { background: #EDE9FE; color: #6D28D9; }
+    .ico-amber { background: #FEF3C7; color: #B45309; }
+    .ico-cyan { background: #E0F2FE; color: #0369A1; }
+    .ico-rose { background: #FFE4E6; color: #BE123C; }
+    .feat-card h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 8px; color: var(--slate-900); }
+    .feat-card p { font-size: 0.92rem; color: var(--slate-600); line-height: 1.55; }
+    .feat-hi {
+      margin-top: 12px; display: inline-block; font-size: 0.78rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 6px; background: #F1F5F9; color: var(--navy-800);
+    }
+
+    /* BANK STATEMENT SPOTLIGHT */
+    .split-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: center; }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 14px; margin: 20px 0 24px; }
+    .check-list li {
+      display: flex; align-items: flex-start; gap: 11px; font-size: 0.96rem; color: var(--slate-700);
+    }
+    .check-dot {
+      flex-shrink: 0; width: 24px; height: 24px; border-radius: 999px;
+      background: #D1FAE5; color: #059669; font-weight: 900; font-size: 0.85rem;
+      display: inline-flex; align-items: center; justify-content: center; margin-top: 2px;
+    }
+
+    /* LIVE BANK BALANCE SIMULATOR CARD */
+    .bank-preview {
+      background: var(--white); border-radius: 16px; border: 2px solid #93C5FD;
+      box-shadow: var(--shadow-lg); overflow: hidden;
+    }
+    .bp-head {
+      background: linear-gradient(135deg, #0F294A, #1E3A8A); color: var(--white);
+      padding: 14px 18px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .bp-head span { font-weight: 700; font-size: 0.92rem; }
+    .bp-pill {
+      background: rgba(52, 211, 153, 0.2); border: 1px solid #34D399; color: #A7F3D0;
+      font-size: 0.74rem; padding: 3px 10px; border-radius: 999px; font-weight: 700;
+    }
+    .bp-body { padding: 18px; }
+    .bp-select {
+      background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 10px;
+      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.88rem; font-weight: 700; color: var(--navy-800); margin-bottom: 14px;
+    }
+    .bp-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .bp-kpi {
+      border-radius: 10px; padding: 11px; border: 1px solid var(--slate-200); text-align: center;
+    }
+    .bp-kpi small { display: block; font-size: 0.72rem; font-weight: 700; color: var(--slate-600); margin-bottom: 4px; }
+    .bp-kpi strong { font-size: 1.02rem; font-weight: 800; }
+    .bp-kpi.before { background: #FEF2F2; border-color: #FECACA; }
+    .bp-kpi.before strong { color: #B91C1C; }
+    .bp-kpi.missing { background: #FFFBEB; border-color: #FDE68A; }
+    .bp-kpi.missing strong { color: #B45309; }
+    .bp-kpi.after { background: #ECFDF5; border-color: #6EE7B7; }
+    .bp-kpi.after strong { color: #047857; }
+    .bp-match-banner {
+      background: #065F46; color: var(--white); border-radius: 10px;
+      padding: 12px 14px; font-size: 0.86rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .bp-extra-mods {
+      margin-top: 14px; padding-top: 12px; border-top: 1px dashed #CBD5E1;
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .mini-chip {
+      font-size: 0.76rem; font-weight: 700; padding: 4px 10px; border-radius: 6px;
+      background: #EFF6FF; color: #1E40AF; border: 1px solid #BFDBFE;
+    }
+
+    /* SAFETY & UNDO 3-LAYER SECTION */
+    .safety-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .safety-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 16px; padding: 26px;
+    }
+    .safety-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #F59E0B, #EA580C); color: var(--white);
+      font-weight: 900; font-size: 1rem; margin-bottom: 14px;
+    }
+    .safety-card h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--white); }
+    .safety-card p { font-size: 0.92rem; color: #CBD5E1; line-height: 1.58; }
+    .safety-guarantee {
+      margin-top: 28px; background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45); border-radius: 12px;
+      padding: 16px 22px; text-align: center; font-size: 0.98rem; font-weight: 700; color: #A7F3D0;
+    }
+
+    /* SCREENSHOT GALLERY */
+    .tab-bar { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .tab-btn {
+      padding: 10px 18px; border-radius: 10px; border: 1px solid #CBD5E1;
+      background: var(--white); color: var(--slate-700); font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; transition: all .2s;
+    }
+    .tab-btn.active {
+      background: var(--navy-800); color: var(--white); border-color: var(--navy-800);
+      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.25);
+    }
+    .gallery-stage {
+      background: var(--white); border-radius: 16px; border: 1px solid #CBD5E1;
+      padding: 14px; box-shadow: var(--shadow-lg);
+    }
+    .gallery-stage img {
+      width: 100%; border-radius: 10px; border: 1px solid var(--slate-200); cursor: zoom-in;
+    }
+    .gallery-caption {
+      margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px; padding: 4px 6px;
+    }
+    .gallery-caption strong { color: var(--navy-800); font-size: 0.98rem; }
+    .gallery-caption span { color: var(--slate-600); font-size: 0.88rem; }
+
+    /* PRICING */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+    .price-card {
+      background: var(--white); border: 1px solid #CBD5E1; border-radius: 18px;
+      padding: 28px 24px; display: flex; flex-direction: column; position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+    .price-card.featured {
+      border: 2px solid #059669; box-shadow: 0 20px 50px rgba(5, 150, 105, 0.16);
+      transform: translateY(-6px);
+    }
+    .popular-tag {
+      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg, #059669, #10B981); color: var(--white);
+      font-size: 0.76rem; font-weight: 800; padding: 4px 14px; border-radius: 999px;
+      white-space: nowrap; letter-spacing: 0.4px;
+    }
+    .plan-name { font-size: 1.22rem; font-weight: 800; color: var(--slate-900); margin-bottom: 4px; }
+    .plan-desc { font-size: 0.88rem; color: var(--slate-600); min-height: 44px; margin-bottom: 14px; }
+    .plan-price {
+      display: flex; align-items: baseline; gap: 6px; margin-bottom: 18px;
+      padding-bottom: 16px; border-bottom: 1px solid var(--slate-200);
+    }
+    .plan-price .amt { font-size: 2.35rem; font-weight: 900; color: var(--navy-900); }
+    .plan-price .per { font-size: 0.9rem; color: var(--slate-600); font-weight: 600; }
+    .plan-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; flex: 1; }
+    .plan-list li { font-size: 0.9rem; color: var(--slate-700); display: flex; gap: 8px; align-items: flex-start; }
+    .plan-list li.muted { color: var(--slate-400); }
+    .auto-license-strip {
+      margin-top: 30px; background: #EFF6FF; border: 1px solid #93C5FD; border-radius: 14px;
+      padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 14px;
+    }
+    .auto-license-strip strong { color: #1E3A8A; font-size: 1rem; }
+    .auto-license-strip p { color: #334155; font-size: 0.9rem; margin-top: 2px; }
+
+    /* DEMO + FAQ */
+    .demo-box {
+      background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+      border: 2px solid #F59E0B; border-radius: 16px; padding: 28px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .demo-box h3 { font-size: 1.35rem; color: #78350F; margin-bottom: 6px; }
+    .demo-box p { color: #92400E; font-size: 0.95rem; max-width: 720px; }
+
+    .faq-list { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      background: var(--white); border: 1px solid var(--slate-200); border-radius: 12px; overflow: hidden;
+    }
+    .faq-q {
+      width: 100%; text-align: left; background: transparent; border: none;
+      padding: 16px 20px; font-size: 0.98rem; font-weight: 700; color: var(--slate-900);
+      cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .faq-a {
+      display: none; padding: 0 20px 16px; font-size: 0.92rem; color: var(--slate-600); line-height: 1.6;
+    }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-plus { transform: rotate(45deg); }
+    .faq-plus { font-size: 1.3rem; color: var(--blue-600); transition: transform .2s; }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy-950); color: #CBD5E1; padding: 54px 0 28px;
+      border-top: 1px solid rgba(56, 189, 248, 0.2);
+    }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; margin-bottom: 32px; }
+    footer h4 { color: var(--white); font-size: 1rem; margin-bottom: 12px; }
+    footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; }
+    footer a:hover { color: var(--cyan-400); }
+    .footer-bottom {
+      border-top: 1px solid rgba(148, 163, 184, 0.2); padding-top: 18px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+      font-size: 0.84rem; color: #94A3B8;
+    }
+
+    /* FLOATING WHATSAPP */
+    .wa-float {
+      position: fixed; right: 20px; bottom: 20px; z-index: 999;
+      background: #16A34A; color: var(--white); font-weight: 800; font-size: 0.9rem;
+      padding: 12px 18px; border-radius: 999px;
+      box-shadow: 0 10px 28px rgba(22, 163, 74, 0.42);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .wa-float:hover { background: #15803D; transform: translateY(-2px); }
+
+    /* LIGHTBOX */
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 2000;
+      background: rgba(7, 18, 36, 0.92); padding: 24px;
+      align-items: center; justify-content: center; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96%; max-height: 92vh; border-radius: 12px; box-shadow: 0 24px 60px rgba(0,0,0,0.6); }
+
+    /* RESPONSIVE */
+    @media (max-width: 980px) {
+      .hero-grid, .split-grid, .feat-grid, .safety-grid, .pricing-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .price-card.featured { transform: none; }
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex; flex-direction: column; position: absolute;
+        top: 70px; left: 0; right: 0; background: var(--navy-900);
+        padding: 18px 20px; border-bottom: 1px solid rgba(56,189,248,0.25);
+      }
+      .menu-toggle { display: inline-block; }
+    }
+    @media (max-width: 600px) {
+      .trust-strip, .bp-kpis, .mock-3grid { grid-template-columns: 1fr; }
+      .nav-actions .btn-hide-sm { display: none; }
+      .comp-table th, .comp-table td { padding: 11px 10px; font-size: 0.84rem; }
+    }
+
+    /* v2.1 UPGRADES: LAUNCH PRICE STRIKETHROUGH, SOFTWARE-MATCHED HERO, XML SUITE CARD */
+    .nav-links { gap: 18px; }
+    .nav-links a { white-space: nowrap; font-size: 0.88rem; }
+    .btn-login-nav {
+      background: rgba(56, 189, 248, 0.14); color: #7DD3FC;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      white-space: nowrap;
+    }
+    .btn-login-nav:hover { background: rgba(56, 189, 248, 0.26); color: #FFFFFF; transform: translateY(-1px); }
+
+    .mock-suite-big {
+      background: #F0FDF4; color: var(--slate-900);
+      border: 2px solid #059669; border-top: 5px solid #059669;
+      border-radius: 12px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .mock-ribbon {
+      background: #065F46; color: #FEF08A; font-size: 0.65rem; font-weight: 800;
+      text-align: center; padding: 3px 6px; border-radius: 5px; margin-bottom: 8px;
+      letter-spacing: 0.3px;
+    }
+    .mock-card-hdr { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+    .mock-pill-sq {
+      min-width: 48px; padding: 4px 5px; border-radius: 7px; color: #FFFFFF;
+      font-weight: 800; font-size: 0.64rem; line-height: 1.15; text-align: center; flex-shrink: 0;
+    }
+    .mock-pill-sq.green { background: #059669; }
+    .mock-pill-sq.blue { background: #2563EB; font-size: 0.76rem; padding: 7px 6px; }
+    .mock-pill-sq.purple { background: #7C3AED; font-size: 0.76rem; padding: 7px 6px; }
+    .mock-suite-big h4 { font-size: 0.92rem; color: #0F172A; margin: 0 0 1px; line-height: 1.2; }
+    .mock-subtag { font-size: 0.68rem; color: #475569; font-weight: 700; }
+    .mock-feat-box {
+      background: #FFFFFF; border: 1px solid #A7F3D0; border-left: 3px solid #059669;
+      border-radius: 8px; padding: 8px 9px; margin-bottom: 8px;
+    }
+    .mock-suite-big ul { list-style: none; font-size: 0.71rem; color: #1E293B; margin: 0; font-weight: 600; }
+    .mock-suite-big li { margin-bottom: 3px; }
+    .mock-bonus {
+      font-size: 0.66rem; font-weight: 700; padding: 3px 7px; border-radius: 5px; margin-top: 4px;
+    }
+    .mock-bonus.til { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+    .mock-bonus.xml { background: #F5F3FF; color: #6D28D9; border: 1px solid #DDD6FE; }
+    .mock-suite-sm { padding: 10px 11px; }
+    .mock-suite-sm.purple { border-top: 4px solid #7C3AED; }
+    .mock-mini-list { list-style: none; font-size: 0.69rem; color: #334155; font-weight: 600; margin: 4px 0 6px; }
+    .mock-mini-list li { margin-bottom: 2px; }
+    .mock-price-row {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 5px;
+      padding-top: 5px; border-top: 1px dashed #CBD5E1;
+    }
+    .mock-mrp { text-decoration: line-through; color: #94A3B8; font-size: 0.74rem; font-weight: 700; }
+    .mock-launch-tag {
+      font-size: 0.61rem; font-weight: 800; padding: 2px 5px; border-radius: 4px;
+      background: #FEF3C7; color: #92400E; text-transform: uppercase;
+    }
+
+    /* PRICING LAUNCH DISCOUNT */
+    .plan-mrp-row {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 2px;
+    }
+    .mrp-strike {
+      text-decoration: line-through; color: #94A3B8; font-size: 1.05rem; font-weight: 700;
+    }
+    .launch-off-pill {
+      display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.3px;
+      background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B;
+      padding: 2px 8px; border-radius: 999px; text-transform: uppercase;
+    }
+    .sec-mrp { text-decoration: line-through; opacity: 0.65; margin-right: 4px; }
+
+    /* XML SUITE PREVIEW MOCKUP (PURPLE THEME) */
+    .xml-preview {
+      background: var(--white); border-radius: 16px; border: 1px solid #DDD6FE;
+      box-shadow: var(--shadow-lg); overflow: hidden;
+    }
+    .xml-head {
+      background: linear-gradient(135deg, #4C1D95, #6D28D9); color: var(--white);
+      padding: 14px 18px; display: flex; align-items: center; justify-content: space-between;
+      font-weight: 700; font-size: 0.92rem; gap: 8px; flex-wrap: wrap;
+    }
+    .xml-pill {
+      background: rgba(255, 255, 255, 0.16); color: #F5F3FF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-size: 0.74rem; padding: 3px 10px; border-radius: 999px; font-weight: 700;
+    }
+    .xml-body { padding: 18px; }
+    .xml-files-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .xml-file-box {
+      background: #F5F3FF; border: 1px solid #C4B5FD; border-radius: 10px; padding: 12px;
+    }
+    .xml-file-box small { display: block; font-size: 0.68rem; font-weight: 800; color: #6D28D9; text-transform: uppercase; margin-bottom: 3px; }
+    .xml-file-box strong { display: block; font-size: 0.86rem; color: #1E1B4B; font-family: ui-monospace, Consolas, monospace; margin-bottom: 4px; }
+    .xml-file-box span { font-size: 0.76rem; color: #475569; line-height: 1.35; display: block; }
+    .xml-steps-bar {
+      background: #ECFDF5; border: 1px solid #6EE7B7; border-radius: 10px;
+      padding: 10px 14px; font-size: 0.82rem; font-weight: 700; color: #065F46;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    @media (max-width: 640px) {
+      .xml-files-grid { grid-template-columns: 1fr; }
+    }
+
+
+    /* v2.2 UPGRADES: TIL 3-PILLAR BASE FEATURES, LIFETIME FREE TOOLS, 5-TAB GALLERY */
+    .til-pillars {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+      margin: 26px 0 30px;
+    }
+    .til-pillar-card {
+      background: var(--white); border: 1px solid #BFDBFE; border-top: 4px solid #2563EB;
+      border-radius: 14px; padding: 20px 18px; box-shadow: var(--shadow-sm);
+      transition: transform .18s, box-shadow .18s;
+    }
+    .til-pillar-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .til-pillar-card.green-top { border-top-color: #059669; border-color: #A7F3D0; }
+    .til-pillar-card.purple-top { border-top-color: #7C3AED; border-color: #DDD6FE; }
+    .til-p-badge {
+      display: inline-block; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.4px;
+      padding: 3px 9px; border-radius: 999px; background: #EFF6FF; color: #1D4ED8;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .til-pillar-card.green-top .til-p-badge { background: #D1FAE5; color: #065F46; }
+    .til-pillar-card.purple-top .til-p-badge { background: #EDE9FE; color: #6D28D9; }
+    .til-pillar-card h3 { font-size: 1.04rem; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; line-height: 1.28; }
+    .til-pillar-card p { font-size: 0.87rem; color: var(--slate-600); line-height: 1.5; margin-bottom: 10px; }
+    .til-p-list { list-style: none; font-size: 0.82rem; color: var(--slate-700); font-weight: 600; display: flex; flex-direction: column; gap: 5px; }
+
+    /* LIFETIME FREE BONUS TOOLS SECTION */
+    .free-tools-sec {
+      background: linear-gradient(135deg, #ECFDF5 0%, #EFF6FF 55%, #FEFCE8 100%);
+      border-top: 2px solid #10B981; border-bottom: 2px solid #10B981;
+    }
+    .free-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .free-card {
+      background: var(--white); border: 2px solid #34D399; border-radius: 16px;
+      padding: 26px 24px; box-shadow: var(--shadow-md); position: relative;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .free-ribbon {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, #059669, #10B981); color: #FFFFFF;
+      font-size: 0.74rem; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; width: fit-content;
+    }
+    .free-card h3 { font-size: 1.2rem; font-weight: 800; color: var(--navy-900); margin-bottom: 8px; }
+    .free-card p { font-size: 0.93rem; color: var(--slate-600); margin-bottom: 14px; line-height: 1.55; }
+    .free-points { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; font-size: 0.89rem; color: var(--slate-700); font-weight: 600; }
+    .free-foot-tag {
+      background: #FEF3C7; border: 1px solid #F59E0B; color: #92400E;
+      border-radius: 8px; padding: 8px 12px; font-size: 0.82rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+
+    /* GALLERY FALLBACK PREVIEW (IF REAL PNG NOT UPLOADED YET) */
+    .shot-fallback {
+      display: none; background: linear-gradient(160deg, #0F294A, #1E3A8A);
+      color: #FFFFFF; border-radius: 12px; padding: 28px 24px; text-align: left;
+      border: 1px solid #38BDF8;
+    }
+    .shot-fallback.show { display: block; }
+    .sf-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid rgba(148,163,184,0.3); margin-bottom: 18px; }
+    .sf-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .sf-tab { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; color: #E2E8F0; }
+    .sf-tab.act { background: #10B981; border-color: #34D399; color: #FFFFFF; }
+    .sf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .sf-box { background: rgba(255,255,255,0.08); border: 1px solid rgba(148,163,184,0.28); border-radius: 10px; padding: 14px; }
+    .sf-box strong { display: block; font-size: 0.92rem; color: #7DD3FC; margin-bottom: 4px; }
+    .sf-box span { font-size: 0.82rem; color: #E2E8F0; line-height: 1.45; display: block; }
+
+    @media (max-width: 980px) {
+      .til-pillars, .free-grid, .sf-grid { grid-template-columns: 1fr; }
+    }
+
+
+    /* YOUTUBE CHANNEL STYLES (v2.3) */
+    .nav-yt-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      color: #FCA5A5 !important; font-weight: 700 !important;
+    }
+    .nav-yt-link:hover { color: #FF4D4F !important; }
+    .btn-youtube {
+      background: linear-gradient(135deg, #DC2626, #EF4444);
+      color: var(--white);
+      box-shadow: 0 8px 22px rgba(220, 38, 38, 0.34);
+    }
+    .btn-youtube:hover { background: linear-gradient(135deg, #B91C1C, #DC2626); color: var(--white); }
+    .btn-yt-outline {
+      background: rgba(239, 68, 68, 0.14);
+      color: #FECACA;
+      border: 1px solid rgba(248, 113, 113, 0.55);
+    }
+    .btn-yt-outline:hover {
+      background: rgba(220, 38, 38, 0.92);
+      color: #FFFFFF;
+      border-color: #EF4444;
+    }
+    .yt-banner {
+      background: linear-gradient(135deg, #1E1B4B 0%, #450A0A 55%, #7F1D1D 100%);
+      border: 1px solid rgba(248, 113, 113, 0.42);
+      border-radius: 16px;
+      padding: 26px 28px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+      box-shadow: 0 14px 34px rgba(127, 29, 29, 0.18);
+      margin-bottom: 50px;
+      color: #FFFFFF;
+    }
+    .yt-banner h3 {
+      font-size: 1.32rem; font-weight: 800; color: #FFFFFF; margin-bottom: 6px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .yt-banner p {
+      color: #FECACA; font-size: 0.95rem; max-width: 680px; line-height: 1.55;
+    }
+    .yt-badge-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 24px; border-radius: 6px;
+      background: #FF0000; color: #FFFFFF; flex-shrink: 0;
+    }
+    .footer-yt-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      margin-top: 14px; padding: 8px 14px; border-radius: 9px;
+      background: rgba(220, 38, 38, 0.18); border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #FECACA; font-size: 0.86rem; font-weight: 700; transition: background .2s, color .2s;
+    }
+    .footer-yt-pill:hover { background: #DC2626; color: #FFFFFF; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="assets/veltra_logo.png" alt="VeltraLabs Logo" />
+        <div>
+          <div class="brand-title">VELTRALABS</div>
+          <div class="brand-sub">TallyPrime &amp; GST Automation Suite</div>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#gst-audit">GST Suite</a></li>
+        <li><a href="#bank-import">Import Light</a></li>
+        <li><a href="#xml-suite">XML Suite</a></li>
+        <li><a href="#free-tools">Free Tools</a></li>
+        <li><a href="#screenshots">Interface</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="https://www.youtube.com/@Veltralabs" target="_blank" rel="noopener" class="nav-yt-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> YouTube</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="get-license.html" class="btn btn-login-nav btn-sm">🔐 Customer Login</a>
+        <a href="https://github.com/sanju26588/veltralabs-web/releases/latest/download/VeltraLabs_Automation_Suite_Setup.exe" class="btn btn-primary btn-sm">⬇️ Free Demo</a>
+        <a href="#pricing" class="btn btn-outline-light btn-sm btn-hide-sm">Buy Now</a>
+        <button class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">⚡ New v2.1 Release • Built for Indian CAs, Accountants &amp; Businesses</div>
+        <h1>Direct Push to TallyPrime — <span>Zero XML Hassle, 100% Matched GST &amp; Bank Books</span></h1>
+        <p class="hero-lead">
+          Turn multi-day Tally entry and GST reconciliation work into 1-click automation.
+          Import official GST Portal files directly &amp; push unlimited missing Sales (B2B), Purchase, Credit/Debit Notes, Cash Ledger &amp; Bank entries into TallyPrime — protected by <strong>Fast Auto ZIP Backup &amp; 1-Click Undo</strong>.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="https://github.com/sanju26588/veltralabs-web/releases/latest/download/VeltraLabs_Automation_Suite_Setup.exe" class="btn btn-primary btn-lg">
+            ⬇️ Download Windows Setup
+          </a>
+          <a href="#pricing" class="btn btn-outline-light btn-lg">
+            🔥 Launch Plans (50% OFF • Starts ₹399/Yr)
+          </a>
+          <a href="https://www.youtube.com/@Veltralabs" target="_blank" rel="noopener" class="btn btn-yt-outline btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> Watch Demo Videos
+          </a>
+        </div>
+
+        <div class="smartscreen-tip">
+          💡 Windows 10/11 Standalone Installer — Ready to Run. If SmartScreen appears on first run, click <strong>More info → Run anyway</strong>.
+        </div>
+
+        <div class="trust-strip">
+          <div class="trust-pill">🚀 Direct HTTP Push to TallyPrime</div>
+          <div class="trust-pill">🛡️ Auto ZIP Backup + 1-Click Undo</div>
+          <div class="trust-pill">🏦 Auto Bank Balance Matching</div>
+          <div class="trust-pill">🎁 Lifetime FREE Ledger &amp; Stock Push</div>
+        </div>
+      </div>
+
+      <!-- SOFTWARE-MATCHED 3-CARD INTERFACE PREVIEW (GREEN / BLUE / PURPLE) -->
+      <div class="hero-card">
+        <div class="mock-topbar">
+          <div class="mock-brand">
+            <img src="assets/veltra_logo.png" alt="VeltraLabs" />
+            <span>VELTRALABS SUITE v2.1</span>
+          </div>
+          <span class="mock-status">● TallyPrime Live</span>
+        </div>
+
+        <div class="mock-3grid">
+          <div class="mock-suite-big">
+            <div>
+              <div class="mock-ribbon">🏆 ALL-IN-ONE — सब कुछ एक ही लाइसेंस में</div>
+              <div class="mock-card-hdr">
+                <div class="mock-pill-sq green">GSTR-3B<br>GSTR-2A<br>GSTR-2B</div>
+                <div>
+                  <h4>Complete GST Audit Suite</h4>
+                  <div class="mock-subtag">All-in-One GST Suite</div>
+                </div>
+              </div>
+              <div class="mock-feat-box">
+                <ul>
+                  <li>✔ Purchase Recon (2A / 2B / 3B)</li>
+                  <li>✔ Sales Recon (Books vs 3B)</li>
+                  <li>✔ GST Balance Match (Cash &amp; Credit)</li>
+                  <li>✔ Official GST Portal Auto-Importer</li>
+                  <li>✔ Direct Missing Bills Push to Tally</li>
+                </ul>
+                <div class="mock-bonus til">★ Includes Tally Import Light (Direct Push)</div>
+                <div class="mock-bonus xml">★ Includes Excel to Tally XML Suite</div>
+              </div>
+            </div>
+            <div class="mock-price-row">
+              <span class="mock-mrp">₹1,999</span>
+              <span class="mock-price" style="color:#059669;margin-top:0;">₹999 / Year</span>
+              <span class="mock-launch-tag">Launch Price</span>
+            </div>
+          </div>
+
+          <div class="mock-suite-stack">
+            <div class="mock-suite-sm blue">
+              <div class="mock-card-hdr">
+                <div class="mock-pill-sq blue">TIL</div>
+                <div>
+                  <h4>Tally Import Light</h4>
+                  <div class="mock-subtag">Direct Tally Push + XML</div>
+                </div>
+              </div>
+              <ul class="mock-mini-list">
+                <li>✔ Bank Statement to Tally (+ Free PDF)</li>
+                <li>✔ Excel Sales &amp; Purchase (Dup Skip)</li>
+                <li>✔ Journal Vouchers &amp; Master Ledger</li>
+              </ul>
+              <div class="mock-price-row">
+                <span class="mock-mrp">₹999</span>
+                <span class="mock-price" style="color:#1D4ED8;margin-top:0;">₹499 / Year</span>
+                <span class="mock-launch-tag">Launch Price</span>
+              </div>
+            </div>
+
+            <div class="mock-suite-sm purple">
+              <div class="mock-card-hdr">
+                <div class="mock-pill-sq purple">XML</div>
+                <div>
+                  <h4>Excel to Tally XML Suite</h4>
+                  <div class="mock-subtag">Offline XML Export Only</div>
+                </div>
+              </div>
+              <ul class="mock-mini-list">
+                <li>✔ Bank Statement to Tally (XML)</li>
+                <li>✔ Excel Sales &amp; Purchase (XML)</li>
+                <li>✔ Journal Vouchers &amp; Masters (XML)</li>
+              </ul>
+              <div class="mock-price-row">
+                <span class="mock-mrp">₹799</span>
+                <span class="mock-price" style="color:#6D28D9;margin-top:0;">₹399 / Year</span>
+                <span class="mock-launch-tag">Launch Price</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mock-footer-bar">
+          <span>🛡️ Built-in Safety/Undo &amp; Multi-User Port Scanner</span>
+          <span>🔄 PC Shift Ready</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 2: COMPLETE GST AUDIT SUITE DEEP-DIVE -->
+  <section id="gst-audit" class="sec-alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag green">Product 1 • Flagship All-in-One • Launch Price: <span class="sec-mrp">₹1,999</span> ₹999 / Year (50% OFF)</span>
+        <h2>Complete GST Audit Suite — Invoice-Wise Recon &amp; 1-Click Full-Year Push</h2>
+        <p>Match your entire year's GST Portal data against TallyPrime books at invoice level and resolve every gap directly inside Tally — with <strong>zero entry count limits</strong>.</p>
+      </div>
+
+      <div class="feat-grid">
+        <div class="feat-card">
+          <div class="feat-ico ico-blue">🧾</div>
+          <h3>Invoice-Wise Sales Match &amp; 1-Click Full-Year B2B Push</h3>
+          <p>Every sales entry automatically matches in Invoice-Wise mode against GSTR-3B &amp; GSTR-1. Upload your B2B invoice list and push the <strong>entire financial year's missing sales invoices into Tally in 1 single click</strong>.</p>
+          <span class="feat-hi">✔ Whole Year B2B in 1 Click</span>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-ico ico-green">🛒</div>
+          <h3>Purchase + Credit Note &amp; Debit Note Invoice Matching</h3>
+          <p>Complete invoice-by-invoice reconciliation of <strong>Purchase bills, Credit Notes, and Debit Notes</strong> (GSTR-2A / 2B vs Tally Books). Push every missing bill into Tally in 1 click — <strong>no counting limit: whether 2 entries or 2,000+ entries!</strong></p>
+          <span class="feat-hi">✔ Unlimited Bills • 2 or 2,000+</span>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-ico ico-rose">🔍</div>
+          <h3>Invoice Mismatch Summary &amp; 1-Click Fix</h3>
+          <p>Instantly view a crystal-clear mismatch summary showing exactly which <strong>Invoice Numbers, Dates, Taxable Values, or Tax Amounts</strong> differ from GST Portal data — and resolve mismatches smoothly in 1 click.</p>
+          <span class="feat-hi">✔ Zero Guesswork in Audits</span>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-ico ico-purple">💸</div>
+          <h3>1-Click Cash Ledger, IGST Transfer &amp; Round-Off</h3>
+          <p>Pass all GST adjustment entries directly into Tally in 1 click: <strong>Portal Cash Ledger entries (Tax/Interest/Fee)</strong>, <strong>IGST Transfer / Distribution entries</strong>, <strong>Period Diff → Unclaim ITC</strong>, and <strong>Round-Off entries</strong>.</p>
+          <span class="feat-hi">✔ 100% Automated Adjustments</span>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-ico ico-cyan">📊</div>
+          <h3>Official GST Portal Importer + 3-Way Audit Excel</h3>
+          <p>Drop official <code>gst.gov.in</code> files directly (<strong>GSTR-3B PDF, GSTR-1/IFF, 2B JSON, 2A ZIP/Excel, Cash &amp; Credit CSV</strong>) with Single-Company Safety Lock, then match Books vs Portal and export color-coded Audit Excel reports in 1 click.</p>
+          <span class="feat-hi">✔ Client-Ready Audit Excel</span>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-ico ico-amber">🎁</div>
+          <h3>Includes Tally Import Light + XML Suite FREE</h3>
+          <p>Buying Complete GST Audit Suite unlocks the <strong>entire VeltraLabs ecosystem</strong>: Smart Bank Auto-Balance, Direct Bank PDF, Excel Sales &amp; Purchase, Journal Vouchers &amp; Lifetime Free Bulk Ledger / Stock Masters at no extra cost.</p>
+          <span class="feat-hi">✔ All-in-One Best Value</span>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px;">
+        <a href="https://github.com/sanju26588/veltralabs-web/releases/latest/download/VeltraLabs_Automation_Suite_Setup.exe" class="btn btn-primary">⬇️ Test GST Audit Suite Free</a>
+        <a href="https://rzp.io/rzp/yOH9Wr0L" target="_blank" rel="noopener" class="btn btn-blue">🔥 Buy Complete GST Suite — <s style="opacity:0.7;margin-right:4px;">₹1,999</s> ₹999/Yr</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: TALLY IMPORT LIGHT — 3 BASE DIRECT IMPORT PILLARS (₹499/YR) -->
+  <section id="bank-import">
+    <div class="container">
+      <div class="sec-head" style="margin-bottom:28px;">
+        <span class="sec-tag">Product 2 • Tally Import Light • Launch Price: <span class="sec-mrp">₹999</span> ₹499 / Year (50% OFF)</span>
+        <h2>Bank Statement, Excel Sales &amp; Excel Purchase — Direct Import to TallyPrime</h2>
+        <p>Three rock-solid Direct Push engines built into one affordable license — import <strong>Bank Statements</strong>, <strong>Excel Sales</strong>, and <strong>Excel Purchase</strong> straight into TallyPrime with Duplicate Skip, Auto Masters, and 1-Click Undo.</p>
+      </div>
+
+      <!-- 3 CORE BASE FEATURE PILLARS -->
+      <div class="til-pillars">
+        <div class="til-pillar-card">
+          <span class="til-p-badge">Base Feature 1 • Smart Auto-Balance</span>
+          <h3>🏦 Bank Statement to Tally Direct Import</h3>
+          <p>Select your Bank or OD ledger live from TallyPrime, auto-fetch existing vouchers, and push only missing entries so closing balance matches to the exact rupee.</p>
+          <ul class="til-p-list">
+            <li>✔ Live Before &amp; After Closing Balance on screen</li>
+            <li>✔ Missing-Only Push (Zero Duplicate Entries)</li>
+            <li>✔ Direct Bank PDF to Tally included <strong>FREE</strong></li>
+          </ul>
+        </div>
+
+        <div class="til-pillar-card green-top">
+          <span class="til-p-badge">Base Feature 2 • Item &amp; Accounting</span>
+          <h3>📤 Excel Sales to Tally Direct Import</h3>
+          <p>Convert any 25-column Excel Sales register directly into TallyPrime Sales Vouchers — supporting both <strong>Item Invoice</strong> and <strong>Accounting Invoice</strong> modes.</p>
+          <ul class="til-p-list">
+            <li>✔ Auto-creates Missing Party, Stock &amp; GST Ledgers</li>
+            <li>✔ Smart Duplicate Invoice Skip (Party + Inv No.)</li>
+            <li>✔ Multi-rate GST, HSN, Round-Off &amp; E-Invoice fields</li>
+          </ul>
+        </div>
+
+        <div class="til-pillar-card purple-top">
+          <span class="til-p-badge">Base Feature 3 • Item &amp; Accounting</span>
+          <h3>📥 Excel Purchase to Tally Direct Import</h3>
+          <p>Push bulk Purchase bills from Excel straight into TallyPrime in seconds with automatic GST rate bifurcation, ITC ledger mapping, and live duplicate protection.</p>
+          <ul class="til-p-list">
+            <li>✔ Supports Item Invoice &amp; Accounting Invoice</li>
+            <li>✔ Smart Duplicate Bill Skip against live Tally books</li>
+            <li>✔ Auto Missing Supplier &amp; Stock Item creation</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- LIVE BANK AUTO-BALANCE & FULL SUITE PREVIEW -->
+      <div class="split-grid">
+        <div>
+          <h3 style="font-size:1.35rem;font-weight:800;color:var(--navy-900);margin-bottom:10px;">
+            Plus Smart Bank Auto-Balance, Journal Vouchers &amp; Offline XML Included
+          </h3>
+          <p style="color:var(--slate-600);font-size:0.96rem;">
+            Alongside direct Excel Sales &amp; Excel Purchase import, Tally Import Light removes manual bank reconciliation headaches completely.
+          </p>
+
+          <ul class="check-list">
+            <li>
+              <span class="check-dot">✓</span>
+              <div><strong>Auto-Fetch Existing Bank Data from Tally:</strong> Connects live to your open Tally company, lists all Bank Accounts &amp; Bank OD ledgers, and reads every already-entered voucher automatically.</div>
+            </li>
+            <li>
+              <span class="check-dot">✓</span>
+              <div><strong>Live Before &amp; After Balance Summary on Screen:</strong> Before pushing, see your <strong>Current Tally Balance</strong>, exact count of <strong>Missing Entries</strong>, and your <strong>New Closing Balance after Push</strong> right on screen.</div>
+            </li>
+            <li>
+              <span class="check-dot">✓</span>
+              <div><strong>Journal Vouchers + Offline XML + Lifetime Free Masters:</strong> Also includes <strong>Journal / Contra / Payment / Receipt Vouchers</strong>, full Offline XML Export, and <strong>Lifetime FREE Bulk Ledger &amp; Stock Item Direct Push</strong>.</div>
+            </li>
+          </ul>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a href="https://github.com/sanju26588/veltralabs-web/releases/latest/download/VeltraLabs_Automation_Suite_Setup.exe" class="btn btn-primary">⬇️ Test Tally Import Light Free</a>
+            <a href="https://rzp.io/rzp/6R6ZMY3Z" target="_blank" rel="noopener" class="btn btn-blue">🔥 Buy Tally Import Light — <s style="opacity:0.75;margin-right:4px;">₹999</s> ₹499/Yr</a>
+          </div>
+        </div>
+
+        <!-- LIVE BEFORE/AFTER BALANCE VISUAL MOCKUP -->
+        <div class="bank-preview">
+          <div class="bp-head">
+            <span>🏦 Live Bank Reconciliation &amp; Missing-Only Sync</span>
+            <span class="bp-pill">Tally Live Connected</span>
+          </div>
+          <div class="bp-body">
+            <div class="bp-select">
+              <span>Selected Tally Ledger: <strong>HDFC Bank Current A/c</strong></span>
+              <span style="color:#059669;">Auto-Synced ✓</span>
+            </div>
+
+            <div class="bp-kpis">
+              <div class="bp-kpi before">
+                <small>CURRENT IN TALLY</small>
+                <strong>₹ 4,12,850.00</strong>
+              </div>
+              <div class="bp-kpi missing">
+                <small>MISSING ENTRIES</small>
+                <strong>48 Found (112 Skipped)</strong>
+              </div>
+              <div class="bp-kpi after">
+                <small>AFTER 1-CLICK PUSH</small>
+                <strong>₹ 6,84,210.50</strong>
+              </div>
+            </div>
+
+            <div class="bp-match-banner">
+              <span>✅ Closing Balance Match: Bank ₹ 6,84,210.50 = Tally ₹ 6,84,210.50</span>
+              <span style="background:#34D399;color:#064E3B;padding:3px 8px;border-radius:6px;font-size:0.75rem;">DIFF ₹ 0.00</span>
+            </div>
+
+            <div style="margin-top:14px;font-size:0.82rem;color:#475569;font-weight:600;">
+              Everything included inside Tally Import Light (₹499/Yr):
+            </div>
+            <div class="bp-extra-mods">
+              <span class="mini-chip">🏦 Bank Excel/CSV + Free PDF</span>
+              <span class="mini-chip">📤 Excel Sales Direct Import</span>
+              <span class="mini-chip">📥 Excel Purchase Direct Import</span>
+              <span class="mini-chip">📝 Journal Vouchers</span>
+              <span class="mini-chip">🎁 Bulk Ledger &amp; Stock (FREE)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: EXCEL TO TALLY XML SUITE — FULL DETAILED SPOTLIGHT -->
+  <section id="xml-suite" class="sec-alt">
+    <div class="container">
+      <div class="split-grid">
+        <div>
+          <span class="sec-tag purple">Product 3 • Excel to Tally XML Suite • Launch Price: <span class="sec-mrp">₹799</span> ₹399 / Year (50% OFF)</span>
+          <h2 style="font-size:clamp(1.6rem,2.6vw,2.25rem);font-weight:800;line-height:1.2;margin-bottom:12px;">
+            Excel to Tally XML Suite — Pure Offline Tally-Verified XML Generator
+          </h2>
+          <p style="color:var(--slate-600);font-size:1rem;">
+            Ideal for accountants, data-entry teams, and remote offices who prefer clean offline XML files instead of connecting to live Tally ports. Generate error-free Voucher &amp; Master XMLs in seconds and import into any TallyPrime or Tally.ERP 9 system anytime.
+          </p>
+
+          <ul class="check-list">
+            <li>
+              <span class="check-dot" style="background:#EDE9FE;color:#6D28D9;">✓</span>
+              <div><strong>All 5 Accounting Modules Included:</strong> Convert <strong>Bank Statements (Excel/CSV + Free Direct Bank PDF)</strong>, <strong>25-Column Excel Sales</strong>, <strong>Excel Purchase</strong> (Item &amp; Accounting Invoice), <strong>Journal / Contra / Payment / Receipt Vouchers</strong>, and <strong>Bulk Ledger &amp; Stock Item Masters</strong> into ready-to-import Tally XML.</div>
+            </li>
+            <li>
+              <span class="check-dot" style="background:#EDE9FE;color:#6D28D9;">✓</span>
+              <div><strong>Auto Companion <code>_NewMasters.xml</code> (Zero Import Failure):</strong> Along with your voucher file, VeltraLabs automatically generates a clean companion Masters XML containing all Party Ledgers, GSTINs, States, Tax Ledgers &amp; Stock Items so Tally never rejects your import due to missing masters.</div>
+            </li>
+            <li>
+              <span class="check-dot" style="background:#EDE9FE;color:#6D28D9;">✓</span>
+              <div><strong>100% Offline &amp; Shareable Workflow:</strong> No Tally port or live connection required while preparing files — create XMLs on your laptop or home PC and send them over WhatsApp/Email to your office or client's Tally system for standard <code>Alt+O → Import</code>.</div>
+            </li>
+            <li>
+              <span class="check-dot" style="background:#EDE9FE;color:#6D28D9;">✓</span>
+              <div><strong>TallyPrime &amp; Tally.ERP 9 Compatible + Easy Upgrade:</strong> Strict XML schema validation with proper GST rate slabs, HSN codes, Narration, and Voucher numbering. Upgrade anytime to Tally Import Light or Complete GST Audit Suite inside the same app.</div>
+            </li>
+          </ul>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a href="https://github.com/sanju26588/veltralabs-web/releases/latest/download/VeltraLabs_Automation_Suite_Setup.exe" class="btn btn-primary">⬇️ Test XML Suite Free</a>
+            <a href="https://rzp.io/rzp/KGRL888" target="_blank" rel="noopener" class="btn btn-purple">🔥 Buy XML Suite — <s style="opacity:0.75;margin-right:4px;">₹799</s> ₹399/Yr</a>
+          </div>
+        </div>
+
+        <!-- LIVE OFFLINE XML GENERATOR VISUAL MOCKUP -->
+        <div class="xml-preview">
+          <div class="xml-head">
+            <span>📦 Offline Tally XML Generator Suite</span>
+            <span class="xml-pill">TallyPrime &amp; ERP 9 Ready</span>
+          </div>
+          <div class="xml-body">
+            <div class="bp-select" style="border-color:#DDD6FE;background:#FAF5FF;">
+              <span>Source File: <strong>Sales_Purchase_Bank_FY26.xlsx</strong></span>
+              <span style="color:#6D28D9;">Schema Verified ✓</span>
+            </div>
+
+            <div class="xml-files-grid">
+              <div class="xml-file-box">
+                <small>FILE 1 • AUTO MASTERS</small>
+                <strong>_NewMasters.xml</strong>
+                <span>Auto-bundles Party Ledgers, GSTIN, State, Tax Ledgers &amp; Stock Items — import first for 0 errors.</span>
+              </div>
+              <div class="xml-file-box">
+                <small>FILE 2 • VOUCHERS XML</small>
+                <strong>Tally_Vouchers.xml</strong>
+                <span>Pure Tally-verified Sales, Purchase, Bank &amp; Journal vouchers with exact GST &amp; Round-Off totals.</span>
+              </div>
+            </div>
+
+            <div class="xml-steps-bar">
+              <span>✅ Import in Tally: Alt+O → Import → Transactions / Masters</span>
+              <span style="background:#059669;color:#FFFFFF;padding:3px 9px;border-radius:6px;font-size:0.73rem;">100% OFFLINE</span>
+            </div>
+
+            <div style="margin-top:14px;font-size:0.82rem;color:#475569;font-weight:600;">
+              All 5 Modules Included in Excel to Tally XML Suite:
+            </div>
+            <div class="bp-extra-mods">
+              <span class="mini-chip">🏦 Bank Excel/CSV XML</span>
+              <span class="mini-chip">📄 Bank PDF XML (FREE)</span>
+              <span class="mini-chip">📤 Excel Sales XML</span>
+              <span class="mini-chip">📥 Excel Purchase XML</span>
+              <span class="mini-chip">📝 Journal Vouchers XML</span>
+              <span class="mini-chip">👥 Bulk Masters XML</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION 3B: 100% LIFETIME FREE BONUS TOOLS (UNLIMITED DIRECT PUSH) -->
+  <section id="free-tools" class="free-tools-sec">
+    <div class="container">
+      <div class="sec-head" style="margin-bottom:34px;">
+        <span class="sec-tag green">🎁 100% Lifetime Free Forever • ₹0 • No License Required</span>
+        <h2>Unlimited Bulk Ledger &amp; Stock Item Direct Push — Lifetime FREE!</h2>
+        <p>Download VeltraLabs Automation Suite and use our full-power <strong>Bulk Ledger &amp; Stock Item Add / Alter</strong> utilities completely free forever — with <strong>unlimited entries</strong> and <strong>Direct Push to TallyPrime</strong>.</p>
+      </div>
+
+      <div class="free-grid">
+        <div class="free-card">
+          <div>
+            <span class="free-ribbon">🎁 LIFETIME FREE • UNLIMITED ENTRIES</span>
+            <h3>👥 Bulk Ledger Add &amp; Edit (Alter) — Direct Push to Tally</h3>
+            <p>Create or update hundreds of Sundry Debtors, Sundry Creditors, Expense, Bank, or GST Ledgers directly inside TallyPrime from Excel in 1 click — zero entry limit, zero expiry.</p>
+            <ul class="free-points">
+              <li>✅ <strong>Unlimited Add &amp; Alter:</strong> Push 50 or 5,000+ Party Ledgers directly into TallyPrime</li>
+              <li>✅ <strong>Full GST Details:</strong> Auto-fills Parent Group, GSTIN, Registration Type, State, Address &amp; Opening Balance</li>
+              <li>✅ <strong>1-Click Bulk Edit (Alter):</strong> Update missing GSTINs, states, or addresses across existing Tally ledgers instantly</li>
+            </ul>
+          </div>
+          <div class="free-foot-tag">
+            <span>🚀 Unlimited Direct Push to TallyPrime</span>
+            <span>₹0 / LIFETIME FREE</span>
+          </div>
+        </div>
+
+        <div class="free-card">
+          <div>
+            <span class="free-ribbon">🎁 LIFETIME FREE • UNLIMITED ENTRIES</span>
+            <h3>📦 Bulk Stock Item Add &amp; Alter — Direct Push to Tally</h3>
+            <p>Add new inventory items or bulk-update HSN codes, GST rates, and units across your entire TallyPrime Stock Item master directly from Excel — completely free for life.</p>
+            <ul class="free-points">
+              <li>✅ <strong>Unlimited Add &amp; Alter:</strong> Create or alter unlimited Stock Items directly in TallyPrime</li>
+              <li>✅ <strong>GST &amp; Inventory Ready:</strong> Sets Stock Group, Base Unit (UOM), HSN/SAC Code, GST Slab &amp; Opening Qty/Rate</li>
+              <li>✅ <strong>Error-Free Master Prep:</strong> Perfect for new company setup, GST migration, or bulk HSN/rate updates</li>
+            </ul>
+          </div>
+          <div class="free-foot-tag">
+            <span>🚀 Unlimited Direct Push to TallyPrime</span>
+            <span>₹0 / LIFETIME FREE</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:26px;">
+        <a href="https://github.com/sanju26588/veltralabs-web/releases/latest/download/VeltraLabs_Automation_Suite_Setup.exe" class="btn btn-primary btn-lg">
+          ⬇️ Download &amp; Use Free Lifetime Masters Tool Now
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: DIRECT PUSH TO TALLY (MAIN USP) -->
+  <section id="direct-push">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Compare Workflows • Choose What Fits You</span>
+        <h2>Offline XML Suite (₹399) vs Direct Push to TallyPrime (₹499 / ₹999)</h2>
+        <p>Stop juggling broken XML files, missing ledger errors, and accidental double entries. VeltraLabs talks directly to your open TallyPrime company in real time.</p>
+      </div>
+
+      <div class="comp-wrap">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>Workflow Step</th>
+              <th>❌ Traditional Manual XML Import</th>
+              <th>✅ VeltraLabs Direct Push to Tally</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Masters &amp; Ledgers</td>
+              <td>Manual Masters XML creation first; import fails if even 1 Party or Stock Item is missing.</td>
+              <td>Auto-checks live Tally Masters &amp; automatically creates missing Parties, Ledgers, Stock Items &amp; Voucher Types.</td>
+            </tr>
+            <tr>
+              <td>Duplicate Entry Risk</td>
+              <td>Re-importing an Excel file creates duplicate invoices &amp; bank entries across your books.</td>
+              <td><strong>Smart Duplicate Shield:</strong> Reads existing Tally vouchers (<code>Party + Invoice No.</code> / Bank Date+Amount) &amp; auto-skips duplicates.</td>
+            </tr>
+            <tr>
+              <td>Multi-Company &amp; Virtual PC</td>
+              <td>Easy to import into the wrong open company; Port 9000 conflicts on multi-user RDP servers.</td>
+              <td>Live <strong>Working Company Selector</strong> + built-in <strong>Tally Port Scanner</strong> with Cross-User Session Lock.</td>
+            </tr>
+            <tr>
+              <td>Mistake Recovery</td>
+              <td>Must manually hunt &amp; delete hundreds of vouchers one by one if the wrong sheet was imported.</td>
+              <td><strong>Fast Auto ZIP Backup (1–3 sec) + 1-Click Undo:</strong> Reverse an entire pushed batch from Tally in 1 click!</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: 3-LAYER TALLY SAFETY & 1-CLICK UNDO -->
+  <section id="safety-undo" class="sec-dark">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag amber">🛡️ Fearless Accounting • 100% Data Protection</span>
+        <h2>"What If I Push a Wrong File Into Live Tally?" — Zero Risk with 3-Layer Safety &amp; 1-Click Undo</h2>
+        <p>Every push to TallyPrime passes through our built-in 3-Layer Tally Safety Suite so your client's live books stay 100% safe and reversible at all times.</p>
+      </div>
+
+      <div class="safety-grid">
+        <div class="safety-card">
+          <div class="safety-num">1</div>
+          <h3>Pre-Import Safety Confirmation</h3>
+          <p>Before a single voucher touches Tally, a clear safety screen verifies the exact <strong>Target Company Name &amp; Company No.</strong>, <strong>Date Range</strong>, <strong>Voucher Count</strong>, and <strong>Total ₹ Value</strong> — catching wrong-company or multi-month mistakes upfront.</p>
+        </div>
+
+        <div class="safety-card">
+          <div class="safety-num">2</div>
+          <h3>Ultra-Fast 1–3 Sec Auto ZIP Backup</h3>
+          <p>Automatically creates a clean, <strong>Edit-Log Safe local ZIP backup</strong> of ONLY your active Tally company folder (e.g. <code>100100</code>) in 1–3 seconds right before importing. Your original data is always preserved locally.</p>
+        </div>
+
+        <div class="safety-card">
+          <div class="safety-num">3</div>
+          <h3>1-Click Batch Undo (Unique GUID)</h3>
+          <p>Every imported batch receives a unique Batch ID (<code>RVIMP_...</code>) and GUID tag. Made a mistake? Open <strong>🛡️ Safety / Undo Center</strong>, select that batch, and click <strong>Undo Selected Batch</strong> — every voucher reverses cleanly in 1 click!</p>
+        </div>
+      </div>
+
+      <div class="safety-guarantee">
+        🔒 Multi-User / Virtual PC Safe: Built-in Tally Port Scanner (9000–9030) isolates your Windows user session so data NEVER goes to another RDP user's Tally!
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: REAL NEW INTERFACE SCREENSHOTS (ALL 3 PRODUCTS: ₹999, ₹499 & ₹399) -->
+  <section id="screenshots" class="sec-alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Real Software Interface • All 3 Products</span>
+        <h2>Explore the New VeltraLabs v2.1 Workspace</h2>
+        <p>See real screens across <strong>Complete GST Audit Suite (₹999)</strong>, <strong>Tally Import Light (₹499)</strong>, and <strong>Excel to Tally XML Suite (₹399)</strong>. Click any screenshot to zoom in.</p>
+      </div>
+
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="showShot(0, this)">1. GST Sales vs 3B (₹999)</button>
+        <button class="tab-btn" onclick="showShot(1, this)">2. GST Purchase 2A/2B (₹999)</button>
+        <button class="tab-btn" onclick="showShot(2, this)">3. GST Balance Match (₹999)</button>
+        <button class="tab-btn" onclick="showShot(3, this)">4. Tally Import Light — Bank / Sales / Purchase (₹499)</button>
+        <button class="tab-btn" onclick="showShot(4, this)">5. Excel to Tally XML Suite (₹399)</button>
+      </div>
+
+      <div class="gallery-stage">
+        <img id="shotImg" src="assets/gst_sales_recon.png" alt="VeltraLabs Workspace Screenshot" onclick="openLightbox(this.src)" onerror="onShotImgError()" />
+
+        <!-- Clean Interactive Preview Fallback if PNG for Tab 4 or Tab 5 is pending upload -->
+        <div id="shotFallback499" class="shot-fallback">
+          <div class="sf-top">
+            <div style="font-size:1.05rem;font-weight:800;">⚡ VELTRALABS — Tally Import Light (₹499/Yr Direct Push Workspace)</div>
+            <span class="bp-pill">● TallyPrime Live Connected • Port 9000</span>
+          </div>
+          <div class="sf-tabs">
+            <span class="sf-tab act">🏦 Bank Statement (Excel + Free PDF)</span>
+            <span class="sf-tab act">📤 Excel Sales Direct Import</span>
+            <span class="sf-tab act">📥 Excel Purchase Direct Import</span>
+            <span class="sf-tab">📝 Journal Vouchers</span>
+            <span class="sf-tab">🎁 Bulk Masters (Lifetime FREE)</span>
+          </div>
+          <div class="sf-grid">
+            <div class="sf-box">
+              <strong>🏦 Smart Bank Auto-Balance</strong>
+              <span>Auto-fetches open Tally Bank/OD ledgers, shows Before &amp; After Closing Balance live, skips duplicates, and pushes only missing entries in 1 click.</span>
+            </div>
+            <div class="sf-box">
+              <strong>📤 Excel Sales Direct Push</strong>
+              <span>25-Column Excel Sales to Tally (Item &amp; Accounting Invoice) with automatic missing Party/Stock creation &amp; Duplicate Invoice Skip.</span>
+            </div>
+            <div class="sf-box">
+              <strong>📥 Excel Purchase Direct Push</strong>
+              <span>25-Column Excel Purchase to Tally with multi-rate GST slabs, HSN mapping, Auto Masters &amp; 3-Layer Safety Auto ZIP Backup + Undo.</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="shotFallback399" class="shot-fallback" style="background:linear-gradient(160deg,#2E1065,#4C1D95);border-color:#C4B5FD;">
+          <div class="sf-top">
+            <div style="font-size:1.05rem;font-weight:800;">⚡ VELTRALABS — Excel to Tally XML Suite (₹399/Yr Offline XML Workspace)</div>
+            <span class="xml-pill">💾 100% Offline XML Mode • Zero Port Required</span>
+          </div>
+          <div class="sf-tabs">
+            <span class="sf-tab act" style="background:#7C3AED;border-color:#C4B5FD;">🏦 Bank Statement XML</span>
+            <span class="sf-tab act" style="background:#7C3AED;border-color:#C4B5FD;">📤 Excel Sales XML</span>
+            <span class="sf-tab act" style="background:#7C3AED;border-color:#C4B5FD;">📥 Excel Purchase XML</span>
+            <span class="sf-tab">📝 Journal Vouchers XML</span>
+            <span class="sf-tab">👥 _NewMasters.xml Auto-Bundle</span>
+          </div>
+          <div class="sf-grid">
+            <div class="sf-box">
+              <strong>📦 Companion _NewMasters.xml</strong>
+              <span>Automatically exports missing Party Ledgers, GSTINs, States, Tax Ledgers &amp; Stock Items in a separate Masters XML so Tally imports with 0 errors.</span>
+            </div>
+            <div class="sf-box">
+              <strong>💾 Tally-Verified Vouchers XML</strong>
+              <span>Generates clean, schema-validated Sales, Purchase, Bank &amp; Journal XML files compatible with both TallyPrime &amp; Tally.ERP 9.</span>
+            </div>
+            <div class="sf-box">
+              <strong>🎁 Lifetime FREE Masters Push</strong>
+              <span>Even in the ₹399 edition, enjoy Unlimited Bulk Ledger &amp; Stock Item Add/Alter Direct Push completely free forever.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-caption">
+          <strong id="shotTitle">Tab 1: Sales &amp; Output GST (Books vs GSTR-3B) + 1-Click Push Sales</strong>
+          <span id="shotDesc">Instant KPI difference cards, Quarterly/Monthly toggle, Invoice-wise drill-down, and 1-Click Missing Sales Push.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: TRANSPARENT 3-PLAN PRICING -->
+  <section id="pricing">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag green">🔥 Special Launch Offer • 50% OFF Annual Plans</span>
+        <h2>Choose Your VeltraLabs License</h2>
+        <p>Start with our Unlimited-Time Free Demo. Activate any license live inside the software — with Tally-Style PC Shift &amp; OTP Customer Portal included.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- PLAN 1: XML SUITE -->
+        <div class="price-card">
+          <div class="plan-name">Excel to Tally XML Suite</div>
+          <div class="plan-desc">Best for accountants &amp; remote teams who prefer pure offline Tally XML files across all 5 modules.</div>
+          <div class="plan-mrp-row">
+            <span class="mrp-strike">₹799</span>
+            <span class="launch-off-pill">🔥 Launch Price • 50% OFF</span>
+          </div>
+          <div class="plan-price">
+            <span class="amt">₹399</span>
+            <span class="per">/ Year</span>
+          </div>
+          <ul class="plan-list">
+            <li>✅ Pure Tally-Verified Vouchers XML Export</li>
+            <li>✅ Auto Companion <code>_NewMasters.xml</code> (Zero Errors)</li>
+            <li>✅ Bank Statement (Excel/CSV + Free Bank PDF) XML</li>
+            <li>✅ 25-Col Excel Sales &amp; Purchase XML (Item/Accounting)</li>
+            <li>✅ Journal Vouchers XML + <strong>Lifetime FREE Bulk Ledger &amp; Stock Push</strong></li>
+            <li>✅ Works 100% Offline (TallyPrime &amp; Tally.ERP 9)</li>
+            <li class="muted">🔒 Direct Push to TallyPrime (Upgrade to Light/GST)</li>
+          </ul>
+          <a href="https://rzp.io/rzp/KGRL888" target="_blank" rel="noopener" class="btn btn-purple" style="width:100%;">
+            Buy XML Suite — ₹399 (Launch Price)
+          </a>
+        </div>
+
+        <!-- PLAN 2: TALLY IMPORT LIGHT -->
+        <div class="price-card">
+          <div class="plan-name">Tally Import Light</div>
+          <div class="plan-desc">Full Direct Push to TallyPrime + Smart Auto-Balance Bank Sync + Duplicate Shield + Offline XML.</div>
+          <div class="plan-mrp-row">
+            <span class="mrp-strike">₹999</span>
+            <span class="launch-off-pill">🔥 Launch Price • 50% OFF</span>
+          </div>
+          <div class="plan-price">
+            <span class="amt">₹499</span>
+            <span class="per">/ Year</span>
+          </div>
+          <ul class="plan-list">
+            <li>✅ <strong>Direct HTTP Push to TallyPrime</strong> + Offline XML</li>
+            <li>✅ <strong>Smart Bank Auto-Balance:</strong> Auto-fetch Tally &amp; push only Missing entries</li>
+            <li>✅ Live Before &amp; After Closing Balance Summary on Screen</li>
+            <li>✅ <strong>Direct Bank PDF to Tally FREE</strong></li>
+            <li>✅ <strong>Excel Sales &amp; Excel Purchase Direct Import</strong> (Duplicate Skip)</li>
+            <li>✅ Journal Vouchers + <strong>Lifetime FREE Bulk Ledger &amp; Stock Push</strong></li>
+            <li>✅ <strong>3-Layer Safety, Fast Auto ZIP Backup &amp; 1-Click Undo</strong></li>
+          </ul>
+          <a href="https://rzp.io/rzp/6R6ZMY3Z" target="_blank" rel="noopener" class="btn btn-blue" style="width:100%;">
+            Buy Tally Import Light — ₹499 (Launch Price)
+          </a>
+        </div>
+
+        <!-- PLAN 3: COMPLETE GST AUDIT SUITE -->
+        <div class="price-card featured">
+          <div class="popular-tag">⭐ MOST POPULAR • ALL-IN-ONE</div>
+          <div class="plan-name">Complete GST Audit Suite</div>
+          <div class="plan-desc">Complete 3-Way GST Audit + Official GST Portal Importer + Unlimited 1-Click Push + Tally Import Light included!</div>
+          <div class="plan-mrp-row">
+            <span class="mrp-strike">₹1,999</span>
+            <span class="launch-off-pill">🔥 Launch Price • 50% OFF</span>
+          </div>
+          <div class="plan-price">
+            <span class="amt">₹999</span>
+            <span class="per">/ Year</span>
+          </div>
+          <ul class="plan-list">
+            <li>✅ <strong>Official GST Portal Auto-Importer</strong> (3B PDF, 2B JSON, 2A ZIP, Cash/Credit CSV)</li>
+            <li>✅ <strong>Invoice-Wise Sales Match &amp; 1-Click Full-Year B2B Push</strong></li>
+            <li>✅ <strong>Purchase + Credit Note &amp; Debit Note Match</strong> (2A/2B vs Books)</li>
+            <li>✅ <strong>1-Click Unlimited Missing Push</strong> (2 or 2,000+ bills — No Limit!)</li>
+            <li>✅ Invoice Mismatch Summary + <strong>1-Click Cash Ledger, IGST &amp; Round-Off</strong></li>
+            <li>✅ Full Year Audit &amp; Color-Coded Excel Report Exports</li>
+            <li>✅ <strong>Includes Full Tally Import Light + XML Suite FREE!</strong></li>
+          </ul>
+          <a href="https://rzp.io/rzp/yOH9Wr0L" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">
+            Buy Complete GST Suite — ₹999 (Launch Price)
+          </a>
+        </div>
+      </div>
+
+      <!-- AUTOMATED LICENSE DELIVERY & CUSTOMER PORTAL STRIP -->
+      <div class="auto-license-strip">
+        <div>
+          <strong>🔐 24×7 Automated License Delivery &amp; OTP Customer Portal</strong>
+          <p>Pay securely via Razorpay (UPI / Card / NetBanking) → Receive your License Key instantly via Email → Log in anytime with Email OTP to copy your key, check active PC, or <strong>Shift PC in 1 click</strong>!</p>
+        </div>
+        <a href="get-license.html" class="btn btn-blue btn-sm">🔐 Customer Login / Manage PC</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FREE DEMO + FAQ -->
+  <section class="sec-alt">
+    <div class="container">
+      <div class="demo-box" style="margin-bottom:54px;">
+        <div>
+          <h3>🎁 Lifetime FREE Ledger &amp; Stock Push + Unlimited-Time Free Demo</h3>
+          <p>
+            <strong>Bulk Ledger Add/Alter &amp; Stock Item Add/Alter (Unlimited Direct Push) are 100% Lifetime FREE!</strong> Plus, no 7-day lockouts and no credit card required for any paid module. Test every module as many times as you like (first 10 entries per Push/XML with demo date set to 1st of month; full GST Period Summary + first 10 invoice details open). Upgrade anytime inside the app!
+          </p>
+        </div>
+        <a href="https://github.com/sanju26588/veltralabs-web/releases/latest/download/VeltraLabs_Automation_Suite_Setup.exe" class="btn btn-primary btn-lg">⬇️ Download Free Demo</a>
+      </div>
+
+      <div class="yt-banner">
+        <div>
+          <h3><span class="yt-badge-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span> Official VeltraLabs YouTube Channel (@Veltralabs)</h3>
+          <p>
+            Watch step-by-step live demo videos, TallyPrime direct push walkthroughs, GST 2A/2B/3B reconciliation guides, and new version update tutorials on our official YouTube channel.
+          </p>
+        </div>
+        <a href="https://www.youtube.com/@Veltralabs" target="_blank" rel="noopener" class="btn btn-youtube btn-lg">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> Subscribe &amp; Watch Demos
+        </a>
+      </div>
+
+      <div class="sec-head" style="margin-bottom:30px;">
+        <span class="sec-tag">Quick Answers</span>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+            <span>Is VeltraLabs safe for TallyPrime Edit Log and live client data?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-a">
+            Yes, 100%. VeltraLabs uses TallyPrime's official XML/HTTP gateway and never modifies database files directly. Before every push, the 3-Layer Safety Suite verifies the company, takes a 1–3 second Edit-Log-safe local ZIP backup, and tags every batch with a unique GUID so you can undo an entire import in 1 click.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+            <span>Does it work on Multi-User Virtual PCs / RDP servers where Tally is on a custom port?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-a">
+            Yes! Built-in <strong>Tally Port Scanner</strong> automatically detects all active Tally ports (9000–9030), separates your Windows login session from other RDP users, blocks cross-user accidental pushes, and saves your port permanently across all modules.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+            <span>Is there any limit on how many invoices or bank entries I can push in the Licensed version?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-a">
+            Zero limits! In the licensed version, whether you have 2 missing bills or 2,000+ Purchase/Sales/Credit Note/Debit Note/Bank entries, you can push them all in 1 click across unlimited Tally companies on your licensed PC.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+            <span>Do I need any extra software or runtime installed to run VeltraLabs?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-a">
+            No. VeltraLabs comes as a single standalone Windows installer. Just double-click <code>VeltraLabs_Automation_Suite_Setup.exe</code>, finish the quick 30-second setup, and launch directly from your Desktop icon.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+            <span>Can I shift my License Key if I change my laptop or format my PC?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-a">
+            Yes! VeltraLabs includes <strong>Tally-Style PC Shift</strong>. Either enter your License Key directly on the new PC and confirm shift, or log into our <a href="get-license.html" style="color:#2563EB;font-weight:700;">OTP Customer Portal</a> to release your old PC remotely in 1 click. (1 active PC at a time.)
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+            <span>How quickly will I get my License Key after Razorpay payment?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-a">
+            Instantly! Our automated system emails your License Key right after payment confirmation, and you can also fetch it anytime on <a href="get-license.html" style="color:#2563EB;font-weight:700;">veltralabs.in/get-license.html</a> using your payment email. Need help? Message us on WhatsApp at <strong>+91 70070 56788</strong>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:12px;">
+            <img src="assets/veltra_logo.png" alt="VeltraLabs" />
+            <div>
+              <div class="brand-title">VELTRALABS</div>
+              <div class="brand-sub">Accounting &amp; GST Automation</div>
+            </div>
+          </div>
+          <p style="font-size:0.9rem;color:#94A3B8;max-width:360px;">
+            Practical, high-speed TallyPrime automation built by accounting practitioners for Indian CAs, Tax Consultants, and growing businesses.
+          </p>
+          <a href="https://www.youtube.com/@Veltralabs" target="_blank" rel="noopener" class="footer-yt-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> Follow @Veltralabs on YouTube
+          </a>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="https://github.com/sanju26588/veltralabs-web/releases/latest/download/VeltraLabs_Automation_Suite_Setup.exe">⬇️ Download Windows Installer</a></li>
+            <li><a href="#gst-audit">Complete GST Audit Suite</a></li>
+            <li><a href="#bank-import">Tally Import Light (Bank / Sales / Purchase)</a></li>
+            <li><a href="#xml-suite">Excel to Tally XML Suite</a></li>
+            <li><a href="#free-tools">🎁 Lifetime Free Ledger &amp; Stock Push</a></li>
+            <li><a href="#safety-undo">Safety &amp; 1-Click Undo</a></li>
+            <li><a href="get-license.html">🔐 Customer Login &amp; PC Manager</a></li>
+            <li><a href="https://www.youtube.com/@Veltralabs" target="_blank" rel="noopener">▶ Official YouTube Channel (@Veltralabs)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Support &amp; Contact</h4>
+          <ul>
+            <li>📱 WhatsApp: <a href="https://wa.me/917007056788?text=Hi%20VeltraLabs%2C%20I%20have%20a%20question%20about%20VeltraLabs%20Automation%20Suite." target="_blank" rel="noopener">+91 70070 56788</a></li>
+            <li>✉️ Email: <a href="mailto:veltralabs.in@gmail.com">veltralabs.in@gmail.com</a></li>
+            <li>🌐 Website: <a href="https://veltralabs.in">https://veltralabs.in</a></li>
+            <li>▶ YouTube: <a href="https://www.youtube.com/@Veltralabs" target="_blank" rel="noopener" style="color:#FCA5A5;font-weight:700;">youtube.com/@Veltralabs</a></li>
+            <li>💻 Platform: Windows 10 / 11 (64-bit) • TallyPrime &amp; ERP 9</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 VeltraLabs. All rights reserved.</span>
+        <span>Tally &amp; TallyPrime are registered trademarks of Tally Solutions Pvt. Ltd. VeltraLabs is an independent automation tool.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a class="wa-float" href="https://wa.me/917007056788?text=Hello%20VeltraLabs%2C%20I%20want%20details%20about%20VeltraLabs%20Automation%20Suite." target="_blank" rel="noopener">
+    💬 WhatsApp Support
+  </a>
+
+  <!-- IMAGE LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightboxImg" src="" alt="Preview" />
+  </div>
+
+  <script>
+    const SHOTS = [
+      {
+        src: "assets/gst_sales_recon.png",
+        title: "GST Audit Suite (₹999) — Tab 1: Sales & Output GST (Books vs GSTR-3B) + 1-Click Push",
+        desc: "Instant KPI difference cards, Quarterly/Monthly toggle, Invoice-wise B2B matching, and 1-Click Full-Year Missing Sales Push.",
+        fallbackId: ""
+      },
+      {
+        src: "assets/gst_purchase_recon.png",
+        title: "GST Audit Suite (₹999) — Tab 2: Purchase (2A) & ITC (2B) Recon — Unlimited Missing Push",
+        desc: "Invoice-wise matching for Purchase, Credit Notes & Debit Notes with 1-Click Push Missing, Round-Off Entry & Period Diff -> Unclaim.",
+        fallbackId: ""
+      },
+      {
+        src: "assets/gst_balance_match.png",
+        title: "GST Audit Suite (₹999) — Tab 3: GST Balance Match (Cash & Credit Ledger) + Cash Push",
+        desc: "Match Portal Cash & Credit ledgers against Books, check Invoice-Wise ITC Mismatches, and push Cash Ledger entries directly to Tally.",
+        fallbackId: ""
+      },
+      {
+        src: "assets/tally_import_light.png",
+        title: "Tally Import Light (₹499) — Bank Statement, Excel Sales & Excel Purchase Direct Import",
+        desc: "Direct HTTP Push to TallyPrime with Smart Bank Auto-Balance, 25-Col Excel Sales & Purchase Duplicate Skip, Journal Vouchers & 1-Click Undo.",
+        fallbackId: "shotFallback499"
+      },
+      {
+        src: "assets/excel_xml_suite.png",
+        title: "Excel to Tally XML Suite (₹399) — Pure Offline Tally-Verified XML + _NewMasters.xml",
+        desc: "Generate 100% offline TallyPrime & ERP 9 XML files for Bank (Excel + Free PDF), Excel Sales, Excel Purchase, Journal Vouchers & Masters.",
+        fallbackId: "shotFallback399"
+      }
+    ];
+
+    let activeShotIdx = 0;
+
+    function hideAllFallbacks() {
+      ["shotFallback499", "shotFallback399"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove("show");
+      });
+    }
+
+    function showShot(idx, btn) {
+      activeShotIdx = idx;
+      const s = SHOTS[idx];
+      const img = document.getElementById("shotImg");
+      hideAllFallbacks();
+      img.style.display = "block";
+      img.src = s.src;
+      document.getElementById("shotTitle").textContent = s.title;
+      document.getElementById("shotDesc").textContent = s.desc;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
+    function onShotImgError() {
+      const s = SHOTS[activeShotIdx];
+      const img = document.getElementById("shotImg");
+      if (s && s.fallbackId) {
+        img.style.display = "none";
+        const fb = document.getElementById(s.fallbackId);
+        if (fb) fb.classList.add("show");
+      }
+    }
+
+    function openLightbox(src) {
+      if (!src) return;
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") document.getElementById("lightbox").classList.remove("open");
+    });
+  </script>
+</body>
+</html>
