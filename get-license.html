@@ -301,8 +301,89 @@
     let portalToken = "";
     let resendTimer = null;
 
+    // =========================================================================
+    // DESKTOP VIRTUAL-PC AUTO-ACTIVATION BRIDGE (127.0.0.1 LOOPBACK CALLBACK)
+    // =========================================================================
+    const IS_DESKTOP_VERIFY_MODE = (function () {
+      try {
+        return new URLSearchParams(window.location.search).get("desktop_verify") === "1";
+      } catch (_) {
+        return false;
+      }
+    })();
+
+    (async function veltraDesktopVerifyBridge() {
+      if (!IS_DESKTOP_VERIFY_MODE) return;
+
+      const params = new URLSearchParams(window.location.search);
+      const key = (params.get("key") || "").trim();
+      const product = (params.get("product") || "").trim();
+      const mid = (params.get("mid") || "").trim();
+      const state = (params.get("state") || "").trim();
+      const cb = (params.get("cb") || "").trim();
+
+      // Security check: only allow local 127.0.0.1 / localhost callback URLs
+      if (!cb || !/^http:\/\/(127\.0\.0\.1|localhost):\d+\/callback$/i.test(cb)) {
+        return;
+      }
+
+      document.body.innerHTML = `
+        <div style="font-family:'Segoe UI',Arial,sans-serif;background:#0F172A;color:#F8FAFC;
+                    display:flex;align-items:center;justify-content:center;min-height:100vh;width:100%;margin:0;padding:20px;">
+          <div style="background:#1E293B;border:1px solid #334155;border-radius:16px;padding:30px 34px;max-width:480px;text-align:center;box-shadow:0 20px 45px rgba(0,0,0,0.45);">
+            <div style="font-size:22px;font-weight:800;color:#38BDF8;margin-bottom:8px;">⚡ VELTRALABS</div>
+            <div id="vlBridgeStatus" style="font-size:16px;font-weight:700;color:#FDE68A;margin-bottom:10px;">
+              ⏳ डेस्कटॉप सॉफ्टवेयर लाइसेंस वेरिफाई हो रहा है...
+            </div>
+            <div style="font-size:13px;color:#CBD5E1;line-height:1.5;">
+              कृपया प्रतीक्षा करें, वेरिफिकेशन पूरा होते ही आप वापस डेस्कटॉप ऐप में पहुँच जाएँगे।
+            </div>
+          </div>
+        </div>`;
+
+      let status = 500;
+      let respObj = { valid: false, message: "Verification failed in browser bridge." };
+
+      try {
+        const res = await fetch(`${API_BASE}/verify`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            license_key: key,
+            product_name: product,
+            machine_id: mid
+          })
+        });
+        status = res.status;
+        const rawTxt = await res.text();
+        try {
+          respObj = JSON.parse(rawTxt);
+        } catch (_) {
+          respObj = { valid: false, message: "HTTP " + res.status + ": " + rawTxt.slice(0, 140) };
+        }
+      } catch (err) {
+        respObj = { valid: false, message: "Network error: " + (err && err.message ? err.message : String(err)) };
+      }
+
+      const stEl = document.getElementById("vlBridgeStatus");
+      if (stEl) {
+        stEl.style.color = respObj.valid ? "#34D399" : "#FCA5A5";
+        stEl.textContent = respObj.valid
+          ? "✅ लाइसेंस वेरिफाई हो गया! ऐप पर वापस जा रहे हैं..."
+          : ("❌ " + (respObj.message || "Activation Failed"));
+      }
+
+      const backUrl =
+        cb +
+        "?state=" + encodeURIComponent(state) +
+        "&code=" + encodeURIComponent(String(status)) +
+        "&res=" + encodeURIComponent(JSON.stringify(respObj));
+      window.location.replace(backUrl);
+    })();
+
     function showMsg(elId, type, text) {
       const el = document.getElementById(elId);
+      if (!el) return;
       if (!text) { el.className = "msg"; el.textContent = ""; return; }
       el.className = "msg " + type;
       el.textContent = text;
@@ -310,12 +391,14 @@
 
     function setView(viewId) {
       ["stepEmail", "stepOtp", "stepPortal"].forEach(id => {
-        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("hidden", id !== viewId);
       });
     }
 
     function startResendCooldown(sec = 30) {
       const btn = document.getElementById("btnResend");
+      if (!btn) return;
       if (resendTimer) clearInterval(resendTimer);
       let left = sec;
       btn.disabled = true;
@@ -558,23 +641,31 @@
       setView("stepEmail");
     }
 
-    document.getElementById("queryInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") sendOtp(false);
-    });
-    document.getElementById("otpInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") verifyOtp();
-    });
+    if (!IS_DESKTOP_VERIFY_MODE) {
+      const qInp = document.getElementById("queryInput");
+      if (qInp) {
+        qInp.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") sendOtp(false);
+        });
+      }
+      const oInp = document.getElementById("otpInput");
+      if (oInp) {
+        oInp.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") verifyOtp();
+        });
+      }
 
-    // Restore active browser-tab session automatically if present
-    (function restoreSession() {
-      try {
-        const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null");
-        if (saved && saved.token) {
-          portalToken = saved.token;
-          refreshPortal();
-        }
-      } catch {}
-    })();
+      // Restore active browser-tab session automatically if present
+      (function restoreSession() {
+        try {
+          const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null");
+          if (saved && saved.token) {
+            portalToken = saved.token;
+            refreshPortal();
+          }
+        } catch {}
+      })();
+    }
   </script>
 </body>
 </html>
