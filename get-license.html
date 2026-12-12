@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Customer License &amp; PC Manager Portal — VeltraLabs</title>
-  <style>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=eR4gUWHQ5UjC2IvFFHSbLTwPd8E5tDf3kpG5J_3UiUaMElOFPvTbo3WanZR2FQNgXkUUcAoLjcSfz02fQfsDgNM1ROSmOaw490TI1DVkL-mYZstRHTwuuh349OjN3q0LJtcy9qB5K6_hOh5xOAzMFGbc1yzdRxEyw1xHT-ydiuWViKdYyoraTiijbPJSqCUKvdK0BPAsHJI_rmR0zhXZH-NMleD_o_b9ylC2tN73lifBVRTYwcVeagXP20cYbTLTQvw7ljxW_GTcGfyxctZnUXWLsXMbGxCOPd9hKqiffVZHA6Y9EXQnfwxUt1u4G_dq5pQQ2qK57mQINyc1LOfX1g" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBMlltWTVabUU0Wm1Oak5UY3dPVFF4TURBd05qWXlOekEyTW1ZNVpEZzFZVEExTW1Vek5UUmhPVFF4WkRkbFpqWVNDeElIRVB1WXotbXVGaGdCJmZpbGVuYW1lPWdldC1saWNlbnNlLmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
     :root {
       --bg: #0b162c;
       --card: #13223f;
@@ -280,7 +280,7 @@
         <div class="dl-box">
           <div>
             <div id="portalVerLabel" style="font-weight:800;font-size:14px;color:#fff;">⬇️ VeltraLabs Automation Suite <span data-vl-version>v2.1</span></div>
-            <div style="font-size:12px;color:#cbd5e1;">Official GST Portal Importer + Tally-Style PC Shift के साथ लेटेस्ट सेटअप।</div>
+            <div style="font-size:12px;color:#cbd5e1;">Official GST Portal Importer + 1-Click Tally-Style PC Shift के साथ लेटेस्ट सेटअप।</div>
           </div>
           <a href="https://github.com/sanju26588/veltralabs-web/releases/latest/download/VeltraLabs_Automation_Suite_Setup.exe" class="btn btn-emerald btn-sm" style="text-decoration:none;">Download Setup (.exe)</a>
         </div>
@@ -302,7 +302,7 @@
     let resendTimer = null;
 
     // =========================================================================
-    // DESKTOP VIRTUAL-PC AUTO-ACTIVATION BRIDGE (127.0.0.1 LOOPBACK CALLBACK)
+    // DESKTOP VIRTUAL-PC AUTO-ACTIVATION & 1-CLICK PC SHIFT BRIDGE
     // =========================================================================
     const IS_DESKTOP_VERIFY_MODE = (function () {
       try {
@@ -319,6 +319,8 @@
       const key = (params.get("key") || "").trim();
       const product = (params.get("product") || "").trim();
       const mid = (params.get("mid") || "").trim();
+      const mname = (params.get("mname") || "Windows PC").trim();
+      const forceShift = params.get("force_shift") === "1" || params.get("force_shift") === "true";
       const state = (params.get("state") || "").trim();
       const cb = (params.get("cb") || "").trim();
 
@@ -326,13 +328,17 @@
         return;
       }
 
+      const initStatusTxt = forceShift
+        ? "🔄 लाइसेंस इस PC पर Shift व Activate किया जा रहा है..."
+        : "⏳ डेस्कटॉप सॉफ्टवेयर लाइसेंस वेरिफाई हो रहा है...";
+
       document.body.innerHTML = `
         <div style="font-family:'Segoe UI',Arial,sans-serif;background:#0F172A;color:#F8FAFC;
                     display:flex;align-items:center;justify-content:center;min-height:100vh;width:100%;margin:0;padding:20px;">
           <div style="background:#1E293B;border:1px solid #334155;border-radius:16px;padding:30px 34px;max-width:480px;text-align:center;box-shadow:0 20px 45px rgba(0,0,0,0.45);">
             <div style="font-size:22px;font-weight:800;color:#38BDF8;margin-bottom:8px;">⚡ VELTRALABS</div>
             <div id="vlBridgeStatus" style="font-size:16px;font-weight:700;color:#FDE68A;margin-bottom:10px;">
-              ⏳ डेस्कटॉप सॉफ्टवेयर लाइसेंस वेरिफाई हो रहा है...
+              ${initStatusTxt}
             </div>
             <div style="font-size:13px;color:#CBD5E1;line-height:1.5;">
               कृपया प्रतीक्षा करें, वेरिफिकेशन पूरा होते ही आप वापस डेस्कटॉप ऐप में पहुँच जाएँगे।
@@ -350,7 +356,9 @@
           body: JSON.stringify({
             license_key: key,
             product_name: product,
-            machine_id: mid
+            machine_id: mid,
+            machine_name: mname,
+            force_shift: forceShift
           })
         });
         status = res.status;
@@ -366,10 +374,18 @@
 
       const stEl = document.getElementById("vlBridgeStatus");
       if (stEl) {
-        stEl.style.color = respObj.valid ? "#34D399" : "#FCA5A5";
-        stEl.textContent = respObj.valid
-          ? "✅ लाइसेंस वेरिफाई हो गया! ऐप पर वापस जा रहे हैं..."
-          : ("❌ " + (respObj.message || "Activation Failed"));
+        if (respObj.valid) {
+          stEl.style.color = "#34D399";
+          stEl.textContent = respObj.shifted
+            ? "✅ लाइसेंस इस PC पर Shift व Activate हो गया! ऐप पर वापस जा रहे हैं..."
+            : "✅ लाइसेंस वेरिफाई हो गया! ऐप पर वापस जा रहे हैं...";
+        } else if (respObj.code === "BOUND_OTHER_PC" || respObj.shift_allowed) {
+          stEl.style.color = "#FDE68A";
+          stEl.textContent = "🔄 यह Key दूसरे PC पर एक्टिव है — डेस्कटॉप ऐप में Shift कन्फर्म करें...";
+        } else {
+          stEl.style.color = "#FCA5A5";
+          stEl.textContent = "❌ " + (respObj.message || "Activation Failed");
+        }
       }
 
       const backUrl =
