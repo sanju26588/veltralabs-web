@@ -7,7 +7,7 @@
   <meta name="description" content="VeltraLabs Automation Suite for TallyPrime, VeltraLabs Secure Vault (AES-256 Single-File .vlt Locker with Email OTP &amp; Emergency Password Recovery, Virtual Drive Z:, Live PDF/Excel Edit), plus Quick Launch Pro &amp; PC Controller." />
 
   <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=q6JAWwEBDyDYwitMNGAtTV7hMY5k45k-hHshxkSolmVrIKg_whRa5pCooyxMg42h-vONcw0sj9a3ONuPGE7rudY8OnDdieB_rV_TqiEK-3XjqBhl12HZQht_Tj8HkSMw2ZtgFBuVOKclJiFOHvSM3WmQqPTCcPWpdk_ul4gX_svRWj3BLLGPNG0rCl4dxFsAWG5B7dFOqjg-h8a7wgkV5pZ-eYP56_GEEy6FDykl04-NlLNijAkzey7bse0i9jgyAWjfVg7qD1aFbtJIi6cSgGDF1Vttf0uHGXLP7bVaogDz9pUMnGVta0DxGpR5AW_s" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBMU4yTTBOelZpTURVelpHUXpORE5sTURBd05qWXpOR1F3T1dGbU1tUmxOakE1TW1FM1lUSmtPVGt3TVRBNE1qWVNDeElIRVB1WXotbXVGaGdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
@@ -115,39 +115,46 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 6px;
+      flex-wrap: nowrap;
     }
     .nav-link {
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--muted);
-      padding: 8px 11px;
+      padding: 7px 9px;
       border-radius: 8px;
       transition: 0.2s;
+      white-space: nowrap;
     }
     .nav-link:hover { color: var(--primary); background: #eff6ff; }
-    .nav-yt {
+    .nav-download {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      color: #b91c1c;
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      padding: 8px 12px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #059669, #0284c7);
+      border: 1px solid rgba(5, 150, 105, 0.35);
+      padding: 8px 13px;
       border-radius: 10px;
+      white-space: nowrap;
+      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.24);
       transition: 0.2s;
     }
-    .nav-yt:hover { background: #fee2e2; transform: translateY(-1px); }
+    .nav-download:hover {
+      background: linear-gradient(135deg, #047857, #0369a1);
+      transform: translateY(-1px);
+    }
     .btn-portal {
       background: var(--ink);
       color: #fff;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      padding: 9px 15px;
+      padding: 8px 13px;
       border-radius: 10px;
+      white-space: nowrap;
       transition: 0.2s;
     }
     .btn-portal:hover { background: #1e293b; transform: translateY(-1px); }
@@ -156,7 +163,7 @@
     .hero {
       background: radial-gradient(circle at top right, #1e3a8a 0%, #0f172a 60%, #020617 100%);
       color: #fff;
-      padding: 62px 0 78px;
+      padding: 44px 0 64px;
       position: relative;
       overflow: hidden;
     }
@@ -172,7 +179,7 @@
       position: relative;
       z-index: 1;
       text-align: center;
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
     }
     .hero-pill {
@@ -182,44 +189,117 @@
       background: rgba(56, 189, 248, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.38);
       color: #7dd3fc;
-      padding: 6px 15px;
+      padding: 5px 14px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      margin-bottom: 18px;
-    }
-    .hero h1 {
-      font-size: clamp(2rem, 4.5vw, 3.1rem);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
       margin-bottom: 14px;
     }
+    .hero h1 {
+      font-size: clamp(1.9rem, 4.2vw, 2.95rem);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
     .hero h1 span {
-      background: linear-gradient(90deg, #60a5fa, #38bdf8, #fbbf24);
+      background: linear-gradient(90deg, #34d399, #38bdf8, #fbbf24);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .hero-tagline {
-      display: inline-block;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: #38bdf8;
-      margin-bottom: 14px;
-      letter-spacing: 0.01em;
-    }
-    .hero p {
-      font-size: 1.04rem;
+    .hero-sub-slogan {
+      font-size: 1rem;
+      font-weight: 600;
       color: #cbd5e1;
-      max-width: 720px;
-      margin: 0 auto 26px;
+      margin: 0 auto 20px;
+      max-width: 700px;
     }
-    .hero-cta-row {
+    /* 3 Distinct Color-Coded Software Lines in Hero */
+    .hero-pillars {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 790px;
+      margin: 0 auto 22px;
+      text-align: left;
+    }
+    .pillar-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      margin-bottom: 26px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-left-width: 4px;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pillar-line:hover {
+      transform: translateX(4px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+    }
+    .pillar-main {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.94rem;
+      line-height: 1.4;
+    }
+    .pillar-name {
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .pillar-desc {
+      color: #e2e8f0;
+      font-weight: 500;
+    }
+    .pillar-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    /* Line 1: Tally Accounting & GST (Emerald Green) */
+    .pillar-tally {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(52, 211, 153, 0.34);
+      border-left-color: #10b981;
+    }
+    .pillar-tally:hover { background: rgba(16, 185, 129, 0.2); }
+    .pillar-tally .pillar-name { color: #34d399; }
+    .pillar-tally .pillar-tag {
+      background: rgba(16, 185, 129, 0.22);
+      color: #a7f3d0;
+      border: 1px solid rgba(52, 211, 153, 0.42);
+    }
+    /* Line 2: Security & Vault (Sky Cyan) */
+    .pillar-vault {
+      background: rgba(14, 165, 233, 0.13);
+      border-color: rgba(56, 189, 248, 0.36);
+      border-left-color: #38bdf8;
+    }
+    .pillar-vault:hover { background: rgba(14, 165, 233, 0.22); }
+    .pillar-vault .pillar-name { color: #38bdf8; }
+    .pillar-vault .pillar-tag {
+      background: rgba(14, 165, 233, 0.22);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.44);
+    }
+    /* Line 3: Windows Utilities (Warm Amber / Gold) */
+    .pillar-util {
+      background: rgba(245, 158, 11, 0.13);
+      border-color: rgba(251, 191, 36, 0.36);
+      border-left-color: #fbbf24;
+    }
+    .pillar-util:hover { background: rgba(245, 158, 11, 0.22); }
+    .pillar-util .pillar-name { color: #fbbf24; }
+    .pillar-util .pillar-tag {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.44);
     }
     .trust-row {
       display: flex;
@@ -1332,6 +1412,90 @@
       color: #e2e8f0;
     }
 
+    /* Dedicated All-Software Downloads Center */
+    .downloads-section {
+      background: linear-gradient(180deg, #f1f5f9 0%, #f8fafc 100%);
+      border-top: 1px solid var(--border);
+      padding: 58px 0;
+    }
+    .downloads-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    .dl-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .dl-row:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+    .dl-row.dl-tally { border-left-color: #059669; }
+    .dl-row.dl-vault { border-left-color: #0284c7; }
+    .dl-row.dl-util { border-left-color: #d97706; }
+    .dl-info {
+      flex: 1 1 420px;
+      min-width: 0;
+    }
+    .dl-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .dl-cat {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .dl-cat.tally { background: #dcfce7; color: #065f46; border: 1px solid #86efac; }
+    .dl-cat.vault { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+    .dl-cat.util { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .dl-info h3 {
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .dl-info p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .dl-meta {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #334155;
+    }
+    .dl-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .dl-actions .btn {
+      padding: 10px 15px;
+      font-size: 0.87rem;
+      border-radius: 10px;
+    }
+
     /* Steps Section */
     .steps-section {
       background: #ffffff;
@@ -1406,6 +1570,9 @@
     }
 
     /* Responsive */
+    @media (max-width: 1040px) {
+      .nav-links .nav-link { display: none; }
+    }
     @media (max-width: 960px) {
       .grid-3 { grid-template-columns: 1fr; }
       .grid-2 { grid-template-columns: 1fr; }
@@ -1415,9 +1582,14 @@
       .tabs-bar { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
-      .nav-links .nav-link, .nav-links .nav-yt { display: none; }
+      .nav-links .nav-link { display: none; }
+      .nav-download, .btn-portal { padding: 7px 10px; font-size: 0.78rem; }
       .tabs-bar { grid-template-columns: 1fr; }
-      .hero { padding: 48px 0 64px; }
+      .hero { padding: 36px 0 54px; }
+      .pillar-line { flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 13px; }
+      .dl-row { padding: 16px 18px; }
+      .dl-actions { width: 100%; }
+      .dl-actions .btn { flex: 1 1 auto; }
       .anti-crack-banner { padding: 22px 18px; }
       .chai-price-box { flex-direction: column; align-items: flex-start; }
       .chai-price-right { text-align: left; }
@@ -1444,46 +1616,47 @@
         <a href="#products" class="nav-link" onclick="switchTab('tally')">Tally Suite</a>
         <a href="#products" class="nav-link" onclick="switchTab('vault')">Secure Vault <span class="nav-vault-pill">NEW</span></a>
         <a href="#screenshots" class="nav-link" onclick="openScreenshotsSection(event)">Screenshots</a>
-        <a href="#products" class="nav-link" onclick="switchTab('utilities')">Utilities (₹10 / ₹50)</a>
+        <a href="#products" class="nav-link" onclick="switchTab('utilities')">Utilities</a>
         <a href="#how-it-works" class="nav-link">How It Works</a>
-        <a href="https://www.youtube.com/@Veltralabs" target="_blank" rel="noopener" class="nav-yt">▶ YouTube</a>
+        <a href="#downloads" class="nav-download">⬇ Downloads</a>
         <a href="get-license.html" class="btn-portal">My License Portal</a>
       </nav>
     </div>
   </header>
 
-  <!-- Hero: VeltraLabs Introduction -->
+  <!-- Hero: VeltraLabs Option A Slogan + 3 Distinct Color-Coded Software Lines -->
   <section class="hero">
     <div class="container hero-content">
       <div class="hero-pill">🇮🇳 Built for Indian Accountants, Tax Consultants &amp; Windows Users</div>
-      <h1>VeltraLabs Automation Suite — <span>Fast, Local &amp; Reliable</span></h1>
-      <div class="hero-tagline">Excel &amp; GST Sync Utility for TallyPrime • AES-256 Secure Vault • Lightweight Windows Utilities</div>
-      <p>
-        Automate <strong>Bank Statements (Excel/CSV &amp; Direct PDF)</strong>, <strong>Sales/Purchase/Journal Vouchers</strong>, <strong>GST 2A/2B/3B Reconciliation</strong> &amp; <strong>GSTR-9 Working</strong> — lock your private &amp; client data inside <strong>VeltraLabs Secure Vault (.vlt)</strong> with <strong>Forgot-Password Recovery</strong> — plus everyday <strong>Windows Utilities</strong> starting at <strong>₹10</strong>.
-      </p>
-      <div class="hero-cta-row">
-        <a
-          href="https://github.com/sanju26588/veltralabs-web/releases/latest/download/VeltraLabs_Automation_Suite_Setup.exe"
-          class="btn btn-primary"
-        >
-          ⬇ Download Automation Suite
+      <h1>Work Faster. Lock Smarter. <span>Stay 100% Offline.</span></h1>
+      <div class="hero-sub-slogan">Precision Desktop Software for TallyPrime, Encrypted Data Vaults &amp; Everyday Windows Speed.</div>
+
+      <div class="hero-pillars">
+        <a href="#products" onclick="switchTab('tally')" class="pillar-line pillar-tally">
+          <span class="pillar-main">
+            <span class="pillar-name">📊 1. Tally &amp; GST Automation:</span>
+            <span class="pillar-desc">Excel/PDF Bank Import, Bulk Vouchers, GST 2A/2B/3B Recon &amp; GSTR-9 Working</span>
+          </span>
+          <span class="pillar-tag">₹399 • ₹499 • ₹999 →</span>
         </a>
-        <a
-          href="#products"
-          onclick="switchTab('vault')"
-          class="btn btn-vault"
-        >
-          🔐 Explore Secure Vault (₹100 / ₹500)
+
+        <a href="#products" onclick="switchTab('vault')" class="pillar-line pillar-vault">
+          <span class="pillar-main">
+            <span class="pillar-name">🔐 2. Security — Secure Vault (.vlt):</span>
+            <span class="pillar-desc">AES-256 Single-File Data Locker, Virtual Drive (Z:) &amp; Safe Password Recovery</span>
+          </span>
+          <span class="pillar-tag">₹100 1Y • ₹500 Lifetime →</span>
         </a>
-        <a
-          href="https://www.youtube.com/@Veltralabs"
-          target="_blank"
-          rel="noopener"
-          class="btn btn-glass"
-        >
-          ▶ Watch Demos on YouTube
+
+        <a href="#products" onclick="switchTab('utilities')" class="pillar-line pillar-util">
+          <span class="pillar-main">
+            <span class="pillar-name">⚡ 3. Windows Utilities:</span>
+            <span class="pillar-desc">Quick Launch Pro &amp; PC Controller — Fast, Ad-Free Daily Productivity Tools</span>
+          </span>
+          <span class="pillar-tag">₹10 1Y • ₹50 Lifetime →</span>
         </a>
       </div>
+
       <div class="trust-row">
         <span class="trust-item">🔒 100% Offline Local Data Processing</span>
         <span class="trust-item">🆓 Built-In Free Demo Mode</span>
@@ -1528,7 +1701,7 @@
         <div class="suite-download-info">
           <h3>
             All-in-One VeltraLabs Automation Suite Setup
-            <span id="ver-tally" class="ver-pill">v2.2.1</span>
+            <span id="ver-tally" class="ver-pill">v2.2.4</span>
           </h3>
           <p>Single Windows installer (64-bit) includes all modules. Install free, test live with Free Demo mode, and activate only the edition you need — upgrades keep your license &amp; settings intact.</p>
         </div>
@@ -2478,6 +2651,100 @@
 
   </main>
 
+  <!-- All VeltraLabs Software — Direct Download Center -->
+  <section id="downloads" class="downloads-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Official Direct Downloads • Windows 10 / 11 (64-Bit)</span>
+        <h2>All VeltraLabs Software — Download Center</h2>
+        <p>Explore every VeltraLabs desktop application in one place. Download official installers free, test with built-in demo mode, and activate anytime.</p>
+      </div>
+
+      <div class="downloads-list">
+
+        <!-- 1. VeltraLabs Automation Suite (Tally & GST) -->
+        <article class="dl-row dl-tally">
+          <div class="dl-info">
+            <div class="dl-head">
+              <span class="dl-cat tally">📊 Tally &amp; GST</span>
+              <h3>VeltraLabs Automation Suite</h3>
+              <span id="dl-ver-tally" class="ver-pill">v2.2.4</span>
+            </div>
+            <p>All-in-one installer covering <strong>Complete GST Audit Suite (₹999)</strong>, <strong>Tally Import Light (₹499)</strong> &amp; <strong>Excel to Tally XML Suite (₹399)</strong> — Bank PDF/Excel, Bulk Vouchers, GST 2A/2B/3B Recon &amp; GSTR-9.</p>
+            <div class="dl-meta">🆓 Free Demo Included (Up to 10 Entries / Push) • 100% Offline • Direct TallyPrime Sync</div>
+          </div>
+          <div class="dl-actions">
+            <a href="https://github.com/sanju26588/veltralabs-web/releases/latest/download/VeltraLabs_Automation_Suite_Setup.exe" class="btn btn-emerald">
+              ⬇ Download Setup (.exe)
+            </a>
+            <a href="#products" onclick="switchTab('tally')" class="btn btn-outline">View Plans</a>
+          </div>
+        </article>
+
+        <!-- 2. VeltraLabs Secure Vault (.vlt) -->
+        <article class="dl-row dl-vault">
+          <div class="dl-info">
+            <div class="dl-head">
+              <span class="dl-cat vault">🔐 Security Vault</span>
+              <h3>VeltraLabs — Secure Vault (.vlt)</h3>
+              <span id="dl-ver-securevault" class="ver-pill vault">v1.4</span>
+            </div>
+            <p>AES-256 + Argon2id single-file encrypted vault with <strong>Safe Virtual Drive (Z:)</strong>, Live PDF/Excel Edit, Hidden Decoy Spaces &amp; <strong>2-Level Forgot-Password Recovery</strong>.</p>
+            <div class="dl-meta">🔐 ₹100 / 1 Year • ₹500 Lifetime • Both Setup Installer &amp; Portable USB EXE Available</div>
+          </div>
+          <div class="dl-actions">
+            <a href="https://github.com/sanju26588/veltralabs-securevault/releases/latest/download/VeltraLabs_Secure_Vault_Setup.exe" class="btn btn-vault">
+              ⬇ Setup (.exe)
+            </a>
+            <a href="https://github.com/sanju26588/veltralabs-securevault/releases/latest/download/VeltraLabs_Secure_Vault_Portable.exe" class="btn btn-vault-soft">
+              📦 Portable (.exe)
+            </a>
+            <a href="#products" onclick="switchTab('vault')" class="btn btn-outline">Details</a>
+          </div>
+        </article>
+
+        <!-- 3. VeltraLabs Quick Launch Pro -->
+        <article class="dl-row dl-util">
+          <div class="dl-info">
+            <div class="dl-head">
+              <span class="dl-cat util">⚡ Windows Utility</span>
+              <h3>VeltraLabs — Quick Launch Pro</h3>
+              <span id="dl-ver-quicklaunch" class="ver-pill" style="background:#fef3c7;color:#92400e;">v1.0.0</span>
+            </div>
+            <p>Launch apps, folders, files &amp; LAN/network shares in milliseconds using custom Global Hotkeys and instant search — lightweight, ad-free &amp; auto-start ready.</p>
+            <div class="dl-meta">⏳ 30-Day Free Demo • ₹10 / 1 Year • ₹50 Lifetime • Email OTP PC Shift</div>
+          </div>
+          <div class="dl-actions">
+            <a href="https://github.com/sanju26588/veltralabs-quicklaunch/releases/latest/download/VeltraLabs_QuickLaunchPro_Setup.exe" class="btn btn-chai">
+              ⬇ Download Setup (.exe)
+            </a>
+            <a href="#products" onclick="switchTab('utilities')" class="btn btn-outline">Details</a>
+          </div>
+        </article>
+
+        <!-- 4. VeltraLabs PC Controller -->
+        <article class="dl-row dl-util">
+          <div class="dl-info">
+            <div class="dl-head">
+              <span class="dl-cat util">⚡ Windows Utility</span>
+              <h3>VeltraLabs — PC Controller</h3>
+              <span id="dl-ver-pccontroller" class="ver-pill" style="background:#fef3c7;color:#92400e;">v3.3</span>
+            </div>
+            <p>Smart Windows screen-time lock, schedule blocker &amp; automatic app/game activity tracker with password-protected tray guard and local logs.</p>
+            <div class="dl-meta">⏳ 30-Day Free Demo • ₹10 / 1 Year • ₹50 Lifetime • Email OTP PC Shift</div>
+          </div>
+          <div class="dl-actions">
+            <a href="https://github.com/sanju26588/veltralabs-pccontroller/releases/latest/download/Veltralabs_PC_Controller_Pro_Setup.exe" class="btn btn-chai">
+              ⬇ Download Setup (.exe)
+            </a>
+            <a href="#products" onclick="switchTab('utilities')" class="btn btn-outline">Details</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
   <!-- How Activation Works -->
   <section id="how-it-works" class="steps-section">
     <div class="container">
@@ -2516,6 +2783,7 @@
         </div>
         <div class="footer-links">
           <strong>Quick Links</strong>
+          <a href="#downloads">⬇ All Software Downloads</a>
           <a href="#products" onclick="switchTab('tally')">Tally Automation Suite</a>
           <a href="#products" onclick="switchTab('vault')">Secure Vault (₹100 / ₹500)</a>
           <a href="#products" onclick="switchTab('utilities')">Windows Utilities (₹10 / ₹50)</a>
@@ -2589,25 +2857,28 @@
       }
     })();
 
-    // Auto-sync latest version badges from separate GitHub repositories
-    function syncGitHubVersion(repo, elementId) {
+    // Auto-sync latest version badges across Tabs & Download Center from GitHub releases
+    function syncGitHubVersion(repo, elementIds) {
+      const ids = Array.isArray(elementIds) ? elementIds : [elementIds];
       fetch('https://api.github.com/repos/sanju26588/' + repo + '/releases/latest')
         .then(res => (res.ok ? res.json() : null))
         .then(data => {
           if (!data) return;
-          const el = document.getElementById(elementId);
-          if (!el) return;
           const match = (data.name || '').match(/v\d+(\.\d+)*/i);
           const versionText = match ? match[0] : (data.tag_name || '');
-          if (versionText) el.textContent = versionText;
+          if (!versionText) return;
+          ids.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = versionText;
+          });
         })
         .catch(() => {});
     }
 
-    syncGitHubVersion('veltralabs-web', 'ver-tally');
-    syncGitHubVersion('veltralabs-securevault', 'ver-securevault');
-    syncGitHubVersion('veltralabs-quicklaunch', 'ver-quicklaunch');
-    syncGitHubVersion('veltralabs-pccontroller', 'ver-pccontroller');
+    syncGitHubVersion('veltralabs-web', ['ver-tally', 'dl-ver-tally']);
+    syncGitHubVersion('veltralabs-securevault', ['ver-securevault', 'dl-ver-securevault']);
+    syncGitHubVersion('veltralabs-quicklaunch', ['ver-quicklaunch', 'dl-ver-quicklaunch']);
+    syncGitHubVersion('veltralabs-pccontroller', ['ver-pccontroller', 'dl-ver-pccontroller']);
 
     // Jump smoothly to Screenshots inside Tally tab from Navbar
     function openScreenshotsSection(e) {
